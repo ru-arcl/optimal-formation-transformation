@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "generic-grid-21x21",
+  "title": "createGeneric2DGridGraph pattern on 21x21 (graph only)",
+  "source": {
+    "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+    "method": "createGenericGridSystem",
+    "lines": [289, 296],
+    "graph_builder": "Graph.createGeneric2DGridGraph(rows, cols, dc)"
+  },
+  "rows": 21,
+  "cols": 21,
+  "coordinates": "x = column (0..cols-1, rightward), y = row (0..rows-1, downward), origin = top-left vertex as drawn; vertex id = y*cols + x + 1 (Graph.java:239-241). addStartAndEnd(sx, sy, ex, ey) takes (x, y); Graph.removeVertex(row, col) takes (y, x).",
+  "holes": {
+    "kind": "fixed",
+    "cells": [
+      [9, 9], [10, 9], [9, 10], [10, 10], [11, 10], [10, 11], [11, 11], [4, 4],
+      [5, 4], [4, 5], [5, 5], [15, 15], [16, 15], [15, 16], [16, 16], [15, 4],
+      [16, 4], [15, 5], [16, 5], [4, 15], [5, 15], [4, 16], [5, 16]
+    ],
+    "source": {
+      "file": "original/java/src/projects/formation/system/Graph.java",
+      "method": "createGeneric2DGridGraph",
+      "lines": [182, 215]
+    },
+    "params": {
+      "builder": "createGeneric2DGridGraph",
+      "parametric": true
+    }
+  },
+  "cycle": false,
+  "stages": [],
+  "gui": {
+    "variant": "centralized",
+    "exposed": false,
+    "button": null,
+    "path": "never called (also used by the never-called createGridSystemRe(grid=false))"
+  },
+  "quirks": [
+    "The hole pattern is a function of (rows, cols): a 7-cell blob at the center plus four 2x2 blocks near the quarter points; optimal_formation.maps.generic_holes(rows, cols) reproduces it for any size. createGenericGridSystem adds no agents (all commented out)."
+  ],
+  "notes": "Rendered at 21x21 as an example size."
+}

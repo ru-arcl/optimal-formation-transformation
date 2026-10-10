@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optimal-formation"
+version = "1.0.0"
+description = "Distance-optimal formation path planning and scheduling on graphs (Yu & LaValle, CDC 2012/2013)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+authors = [{name = "Jingjin Yu"}, {name = "Steven M. LaValle"}]
+keywords = ["multi-robot", "path planning", "formation control", "graphs", "scheduling", "matching"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/ru-arcl/optimal-formation-transformation"
+Source = "https://github.com/ru-arcl/optimal-formation-transformation"
+Demo = "https://ru-arcl.github.io/optimal-formation-transformation/"
+Issues = "https://github.com/ru-arcl/optimal-formation-transformation/issues"
+
+[project.optional-dependencies]
+viewer = ["matplotlib>=3.5"]
+test = ["pytest>=7", "scipy>=1.7", "networkx>=2.6"]
+
+[project.scripts]
+optimal-formation = "optimal_formation.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["optimal_formation*"]
+
+[tool.setuptools.package-data]
+optimal_formation = ["data/maps/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "java: needs a JDK 17 and the compiled original code (original/java/build.sh)",
+  "slow: long-running randomized tests",
+]

@@ -1,0 +1,197 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "paper_cdc12_fig5_n5_c2__central",
+  "variant": "central",
+  "scheduler": "ordered_move",
+  "tiebreak": "hungarian",
+  "seed": null,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "paper_cdc12_fig5_n5_c2__central",
+  "variant": "central",
+  "graph": {
+   "vertices": ["r1","r2","r3","r4","r5","u","m1","w","b1","b2","b3","b4","b5"],
+   "edges": [
+    ["r1","u"],
+    ["r2","u"],
+    ["r3","u"],
+    ["r4","u"],
+    ["r5","u"],
+    ["u","m1"],
+    ["m1","w"],
+    ["w","b1"],
+    ["w","b2"],
+    ["w","b3"],
+    ["w","b4"],
+    ["w","b5"]
+   ]
+  },
+  "pairs": [
+   ["r1","b1"],
+   ["r2","b2"],
+   ["r3","b3"],
+   ["r4","b4"],
+   ["r5","b5"]
+  ]
+ },
+ "graph": {
+  "kind": "custom",
+  "vertices": ["r1","r2","r3","r4","r5","u","m1","w","b1","b2","b3","b4","b5"],
+  "edges": [
+   ["r1","u"],
+   ["r2","u"],
+   ["r3","u"],
+   ["r4","u"],
+   ["r5","u"],
+   ["u","m1"],
+   ["m1","w"],
+   ["w","b1"],
+   ["w","b2"],
+   ["w","b3"],
+   ["w","b4"],
+   ["w","b5"]
+  ],
+  "id_rule": "id = 1 + index in vertices; edges added in order as a->b then b->a",
+  "num_vertices": 13,
+  "adjacency": [
+   [1,[6]],
+   [2,[6]],
+   [3,[6]],
+   [4,[6]],
+   [5,[6]],
+   [6,[1,2,3,4,5,7]],
+   [7,[6,8]],
+   [8,[7,9,10,11,12,13]],
+   [9,[8]],
+   [10,[8]],
+   [11,[8]],
+   [12,[8]],
+   [13,[8]]
+  ]
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [
+     [1,9],
+     [2,10],
+     [3,11],
+     [4,12],
+     [5,13]
+    ],
+    "rejected_attempts": 0,
+    "rejected": []
+   },
+   "log_setup": [],
+   "plan": {
+    "S": [1,2,3,4,5],
+    "T": [9,10,11,12,13],
+    "dist_sha256": "5b87cd29fdb785d0c559e0e5302aaca895122b17eba80b8b073c6d06b7325b6a",
+    "pss_sha256": "7f8e3092a93846f7560224510254df36cf17bb6dc7be95e74e12ef051d6f734d",
+    "dist": [
+     [4,4,4,4,4],
+     [4,4,4,4,4],
+     [4,4,4,4,4],
+     [4,4,4,4,4],
+     [4,4,4,4,4]
+    ],
+    "matching": [0,1,2,3,4],
+    "matched_paths": [
+     [1,6,7,8,9],
+     [2,6,7,8,10],
+     [3,6,7,8,11],
+     [4,6,7,8,12],
+     [5,6,7,8,13]
+    ],
+    "total_length": 20,
+    "ell_matched": 4
+   },
+   "lemma6": {
+    "S": [1,2,3,4,5],
+    "T": [9,10,11,12,13],
+    "input_is_matched": true,
+    "iterations": [
+     {
+      "sag": [9,10,11,12,13],
+      "branch": "bfs",
+      "path": [1,6,7,8,9]
+     },
+     {
+      "sag": [10,11,12,13],
+      "branch": "bfs",
+      "path": [2,6,7,8,10]
+     },
+     {
+      "sag": [11,12,13],
+      "branch": "bfs",
+      "path": [3,6,7,8,11]
+     },
+     {
+      "sag": [12,13],
+      "branch": "bfs",
+      "path": [4,6,7,8,12]
+     },
+     {
+      "sag": [13],
+      "branch": "bfs",
+      "path": [5,6,7,8,13]
+     }
+    ],
+    "ordered_paths": [
+     [1,6,7,8,9],
+     [2,6,7,8,10],
+     [3,6,7,8,11],
+     [4,6,7,8,12],
+     [5,6,7,8,13]
+    ],
+    "total_length": 20,
+    "trace_checked": true
+   },
+   "steps": [
+    [1,2,3,4,5],
+    [6,2,3,4,5],
+    [7,6,3,4,5],
+    [8,7,6,4,5],
+    [9,8,7,6,5],
+    [9,10,8,7,6],
+    [9,10,11,8,7],
+    [9,10,11,12,8],
+    [9,10,11,12,13]
+   ],
+   "log": ["Total number of steps: 8"],
+   "checks": {
+    "meets": [],
+    "head_on": [],
+    "non_unit": []
+   },
+   "metrics": {
+    "n": 5,
+    "terminated": "done",
+    "steps_executed": 8,
+    "makespan": 8,
+    "fcs_moves": 8,
+    "total_unit_moves": 20,
+    "total_length": 20,
+    "ell": 4,
+    "n_plus_ell_minus_1": 8,
+    "ell_matched": 4,
+    "within_bound": true,
+    "distance_optimal_execution": true,
+    "meets": 0,
+    "head_on": 0,
+    "non_unit": 0
+   },
+   "exception": null
+  }
+ ],
+ "exception": null
+}

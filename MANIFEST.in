@@ -1,0 +1,6 @@
+# The sdist carries the package only. The tests need fixtures, helpers and the original Java code
+# that live in the git repository; run them from a clone.
+prune tests
+prune docs
+prune original
+prune tools

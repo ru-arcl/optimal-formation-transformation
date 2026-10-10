@@ -1,0 +1,69 @@
+{
+ "source": "YuLav12CDC p.2 (4024) Fig. 2 / Lemma 2",
+ "construction": "minimal instance: omega segments empty",
+ "vertices": [
+  "si+",
+  "sj-",
+  "u",
+  "v",
+  "sj+",
+  "si-"
+ ],
+ "edges": [
+  [
+   "si+",
+   "u"
+  ],
+  [
+   "sj-",
+   "u"
+  ],
+  [
+   "u",
+   "v"
+  ],
+  [
+   "v",
+   "sj+"
+  ],
+  [
+   "v",
+   "si-"
+  ]
+ ],
+ "starts": [
+  "si+",
+  "sj+"
+ ],
+ "goals": [
+  "si-",
+  "sj-"
+ ],
+ "opposite_paths": [
+  [
+   "si+",
+   "u",
+   "v",
+   "si-"
+  ],
+  [
+   "sj+",
+   "v",
+   "u",
+   "sj-"
+  ]
+ ],
+ "swapped_paths": [
+  [
+   "si+",
+   "u",
+   "sj-"
+  ],
+  [
+   "sj+",
+   "v",
+   "si-"
+  ]
+ ],
+ "paper_claim": "opposite paths total length >= swapped total + 2"
+}

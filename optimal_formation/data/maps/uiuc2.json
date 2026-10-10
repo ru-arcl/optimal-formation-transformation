@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "uiuc2",
+  "title": "UIUC letters (small), 4-stage cycle (8 agents)",
+  "source": {
+    "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+    "method": "doUIUC2",
+    "lines": [345, 351],
+    "graph_builder": "Graph.create2DGridGraph(21, 21, dc)",
+    "cycle": "FormationControlSystem.runSimulation, drawBoxes == 3"
+  },
+  "rows": 21,
+  "cols": 21,
+  "coordinates": "x = column (0..cols-1, rightward), y = row (0..rows-1, downward), origin = top-left vertex as drawn; vertex id = y*cols + x + 1 (Graph.java:239-241). addStartAndEnd(sx, sy, ex, ey) takes (x, y); Graph.removeVertex(row, col) takes (y, x).",
+  "holes": {
+    "kind": "none"
+  },
+  "cycle": true,
+  "stages": [
+    {
+      "name": "doUtoI2",
+      "label": "U (top-left) -> I (top-right)",
+      "source": {
+        "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+        "method": "doUtoI2",
+        "lines": [544, 565]
+      },
+      "n": 8,
+      "starts": [
+        [4, 4], [4, 5], [4, 6], [5, 7], [6, 7], [7, 6], [7, 5], [7, 4]
+      ],
+      "goals": [
+        [14, 4], [15, 4], [16, 4], [15, 5], [15, 6], [14, 7], [15, 7], [16, 7]
+      ]
+    },
+    {
+      "name": "doItoU2",
+      "label": "I (top-right) -> U (bottom-right)",
+      "source": {
+        "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+        "method": "doItoU2",
+        "lines": [567, 588]
+      },
+      "n": 8,
+      "starts": [
+        [14, 4], [15, 4], [16, 4], [15, 5], [15, 6], [14, 7], [15, 7], [16, 7]
+      ],
+      "goals": [
+        [14, 14], [14, 15], [14, 16], [15, 17], [16, 17], [17, 16], [17, 15], [17, 14]
+      ]
+    },
+    {
+      "name": "doUtoC2",
+      "label": "U (bottom-right) -> C (bottom-left)",
+      "source": {
+        "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+        "method": "doUtoC2",
+        "lines": [590, 611]
+      },
+      "n": 8,
+      "starts": [
+        [14, 14], [14, 15], [14, 16], [15, 17], [16, 17], [17, 16], [17, 15], [17, 14]
+      ],
+      "goals": [
+        [4, 14], [5, 14], [6, 14], [4, 15], [4, 16], [4, 17], [5, 17], [6, 17]
+      ]
+    },
+    {
+      "name": "doCtoU2",
+      "label": "C (bottom-left) -> U (top-left)",
+      "source": {
+        "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+        "method": "doCtoU2",
+        "lines": [521, 542]
+      },
+      "n": 8,
+      "starts": [
+        [4, 14], [5, 14], [6, 14], [4, 15], [4, 16], [4, 17], [5, 17], [6, 17]
+      ],
+      "goals": [
+        [4, 4], [4, 5], [4, 6], [5, 7], [6, 7], [7, 6], [7, 5], [7, 4]
+      ]
+    }
+  ],
+  "gui": {
+    "variant": "centralized",
+    "exposed": true,
+    "button": "Launch 'UIUC' simulation 2",
+    "path": "ui/DemoApplet.java:104,201-209 -> ui/SimuWindow.java:40-45 (UIUC=2) -> doUIUC2"
+  },
+  "quirks": [],
+  "notes": "Eight-agent letters moving around the four quadrants of a 21x21 grid. Cycle via runSimulation drawBoxes == 3 (FormationControlSystem.java:87-113)."
+}

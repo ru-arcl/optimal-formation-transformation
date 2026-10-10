@@ -1,0 +1,218 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "random_distributed_n10_grid_s3",
+  "variant": "distributed",
+  "scheduler": "distributed",
+  "tiebreak": "hungarian",
+  "seed": 3,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "random_distributed_n10_grid_s3",
+  "variant": "distributed",
+  "seed": 3,
+  "builder": {
+   "call": "createGridSystem",
+   "rows": 21,
+   "cols": 21,
+   "n": 10,
+   "grid": true
+  }
+ },
+ "graph": {
+  "kind": "grid",
+  "rows": 21,
+  "cols": 21,
+  "removed": [],
+  "num_vertices": 441
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [
+     [37,338],
+     [278,17],
+     [417,403],
+     [252,84],
+     [33,178],
+     [70,410],
+     [250,118],
+     [435,113],
+     [51,205],
+     [193,216]
+    ],
+    "rejected_attempts": 0,
+    "rejected": []
+   },
+   "log_setup": [],
+   "plan": {
+    "S": [37,278,417,252,33,70,250,435,51,193],
+    "T": [338,17,403,84,178,410,118,113,205,216],
+    "dist_sha256": "915b5e2dad34b11cfc5031355d3b6326ae6462cb8fbcc1dbd68dc34d0333dfdd",
+    "pss_sha256": "c6a85e61930df182a6e6cafdb7a74d1e19174fec646435ea41068732756be9d9",
+    "dist": [
+     [29,2,30,7,13,23,7,12,8,19],
+     [6,25,7,26,10,12,16,11,15,4],
+     [19,20,14,19,19,7,19,24,12,21],
+     [24,15,25,8,14,18,14,19,7,16],
+     [25,6,26,11,9,19,5,8,12,15],
+     [18,13,19,14,8,20,8,3,15,8],
+     [22,13,23,10,12,16,12,17,5,14],
+     [17,22,12,23,17,5,17,22,12,19],
+     [21,10,22,13,7,19,7,4,14,11],
+     [9,22,10,23,7,17,13,8,12,3]
+    ],
+    "matching": [1,0,5,3,6,7,8,2,4,9],
+    "matched_paths": [
+     [37,16,17],
+     [278,277,276,275,296,317,338],
+     [417,416,415,414,413,412,411,410],
+     [252,231,210,189,168,147,126,105,84],
+     [33,34,55,76,97,118],
+     [70,71,92,113],
+     [250,229,208,207,206,205],
+     [435,434,433,432,411,410,409,408,407,406,405,404,403],
+     [51,52,73,94,115,136,157,178],
+     [193,194,195,216]
+    ],
+    "total_length": 58,
+    "ell_matched": 12
+   },
+   "lemma6": null,
+   "steps": [
+    [37,278,417,252,33,70,250,435,51,193],
+    [16,277,416,231,34,71,229,434,52,194],
+    [17,276,415,210,55,92,208,433,73,195],
+    [17,275,414,189,76,113,207,432,94,216],
+    [17,296,413,168,97,113,206,411,115,216],
+    [17,317,412,147,118,113,205,410,136,216],
+    [17,338,411,126,118,113,205,409,157,216],
+    [17,338,410,105,118,113,205,408,178,216],
+    [17,338,410,84,118,113,205,407,178,216],
+    [17,338,410,84,118,113,205,406,178,216],
+    [17,338,410,84,118,113,205,405,178,216],
+    [17,338,410,84,118,113,205,404,178,216],
+    [17,338,410,84,118,113,205,403,178,216]
+   ],
+   "events": [
+    {
+     "t": 1,
+     "swaps": [],
+     "requests": [],
+     "movers": [0,1,2,3,4,5,6,7,8,9],
+     "log": ["Agent 1 will move.","Agent 2 will move.","Agent 3 will move.","Agent 4 will move.","Agent 5 will move.","Agent 6 will move.","Agent 7 will move.","Agent 8 will move.","Agent 9 will move.","Agent 10 will move."]
+    },
+    {
+     "t": 2,
+     "swaps": [],
+     "requests": [],
+     "movers": [0,1,2,3,4,5,6,7,8,9],
+     "log": ["Agent 1 will move.","Agent 2 will move.","Agent 3 will move.","Agent 4 will move.","Agent 5 will move.","Agent 6 will move.","Agent 7 will move.","Agent 8 will move.","Agent 9 will move.","Agent 10 will move."]
+    },
+    {
+     "t": 3,
+     "swaps": [],
+     "requests": [],
+     "movers": [1,2,3,4,5,6,7,8,9],
+     "log": ["Agent 2 will move.","Agent 3 will move.","Agent 4 will move.","Agent 5 will move.","Agent 6 will move.","Agent 7 will move.","Agent 8 will move.","Agent 9 will move.","Agent 10 will move."]
+    },
+    {
+     "t": 4,
+     "swaps": [],
+     "requests": [],
+     "movers": [1,2,3,4,6,7,8],
+     "log": ["Agent 2 will move.","Agent 3 will move.","Agent 4 will move.","Agent 5 will move.","Agent 7 will move.","Agent 8 will move.","Agent 9 will move."]
+    },
+    {
+     "t": 5,
+     "swaps": [],
+     "requests": [],
+     "movers": [1,2,3,4,6,7,8],
+     "log": ["Agent 2 will move.","Agent 3 will move.","Agent 4 will move.","Agent 5 will move.","Agent 7 will move.","Agent 8 will move.","Agent 9 will move."]
+    },
+    {
+     "t": 6,
+     "swaps": [],
+     "requests": [],
+     "movers": [1,2,3,7,8],
+     "log": ["Agent 2 will move.","Agent 3 will move.","Agent 4 will move.","Agent 8 will move.","Agent 9 will move."]
+    },
+    {
+     "t": 7,
+     "swaps": [],
+     "requests": [],
+     "movers": [2,3,7,8],
+     "log": ["Agent 3 will move.","Agent 4 will move.","Agent 8 will move.","Agent 9 will move."]
+    },
+    {
+     "t": 8,
+     "swaps": [],
+     "requests": [],
+     "movers": [3,7],
+     "log": ["Agent 4 will move.","Agent 8 will move."]
+    },
+    {
+     "t": 9,
+     "swaps": [],
+     "requests": [],
+     "movers": [7],
+     "log": ["Agent 8 will move."]
+    },
+    {
+     "t": 10,
+     "swaps": [],
+     "requests": [],
+     "movers": [7],
+     "log": ["Agent 8 will move."]
+    },
+    {
+     "t": 11,
+     "swaps": [],
+     "requests": [],
+     "movers": [7],
+     "log": ["Agent 8 will move."]
+    },
+    {
+     "t": 12,
+     "swaps": [],
+     "requests": [],
+     "movers": [7],
+     "log": ["Agent 8 will move."]
+    }
+   ],
+   "log": ["Updating targets for agents to achieve distance optimality.","Total number of steps: 12"],
+   "checks": {
+    "meets": [],
+    "head_on": [],
+    "non_unit": []
+   },
+   "metrics": {
+    "n": 10,
+    "terminated": "done",
+    "steps_executed": 12,
+    "makespan": 12,
+    "fcs_moves": 12,
+    "total_unit_moves": 58,
+    "total_length": 58,
+    "ell": 30,
+    "n_plus_ell_minus_1": 39,
+    "ell_matched": 12,
+    "within_bound": true,
+    "distance_optimal_execution": true,
+    "meets": 0,
+    "head_on": 0,
+    "non_unit": 0
+   },
+   "exception": null
+  }
+ ],
+ "exception": null
+}

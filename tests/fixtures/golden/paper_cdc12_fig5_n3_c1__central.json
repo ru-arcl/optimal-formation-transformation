@@ -1,0 +1,159 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "paper_cdc12_fig5_n3_c1__central",
+  "variant": "central",
+  "scheduler": "ordered_move",
+  "tiebreak": "hungarian",
+  "seed": null,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "paper_cdc12_fig5_n3_c1__central",
+  "variant": "central",
+  "graph": {
+   "vertices": ["r1","r2","r3","u","w","b1","b2","b3"],
+   "edges": [
+    ["r1","u"],
+    ["r2","u"],
+    ["r3","u"],
+    ["u","w"],
+    ["w","b1"],
+    ["w","b2"],
+    ["w","b3"]
+   ]
+  },
+  "pairs": [
+   ["r1","b1"],
+   ["r2","b2"],
+   ["r3","b3"]
+  ]
+ },
+ "graph": {
+  "kind": "custom",
+  "vertices": ["r1","r2","r3","u","w","b1","b2","b3"],
+  "edges": [
+   ["r1","u"],
+   ["r2","u"],
+   ["r3","u"],
+   ["u","w"],
+   ["w","b1"],
+   ["w","b2"],
+   ["w","b3"]
+  ],
+  "id_rule": "id = 1 + index in vertices; edges added in order as a->b then b->a",
+  "num_vertices": 8,
+  "adjacency": [
+   [1,[4]],
+   [2,[4]],
+   [3,[4]],
+   [4,[1,2,3,5]],
+   [5,[4,6,7,8]],
+   [6,[5]],
+   [7,[5]],
+   [8,[5]]
+  ]
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [
+     [1,6],
+     [2,7],
+     [3,8]
+    ],
+    "rejected_attempts": 0,
+    "rejected": []
+   },
+   "log_setup": [],
+   "plan": {
+    "S": [1,2,3],
+    "T": [6,7,8],
+    "dist_sha256": "6fb929428c624bdf0c4b3e222f056bfd628e33f28be0ca704d8dd0fdb9de0e13",
+    "pss_sha256": "4b0137bfbd420befbc229ce362113a0f08f13d6476efbc02d2433d9da01c410c",
+    "dist": [
+     [3,3,3],
+     [3,3,3],
+     [3,3,3]
+    ],
+    "matching": [0,1,2],
+    "matched_paths": [
+     [1,4,5,6],
+     [2,4,5,7],
+     [3,4,5,8]
+    ],
+    "total_length": 9,
+    "ell_matched": 3
+   },
+   "lemma6": {
+    "S": [1,2,3],
+    "T": [6,7,8],
+    "input_is_matched": true,
+    "iterations": [
+     {
+      "sag": [6,7,8],
+      "branch": "bfs",
+      "path": [1,4,5,6]
+     },
+     {
+      "sag": [7,8],
+      "branch": "bfs",
+      "path": [2,4,5,7]
+     },
+     {
+      "sag": [8],
+      "branch": "bfs",
+      "path": [3,4,5,8]
+     }
+    ],
+    "ordered_paths": [
+     [1,4,5,6],
+     [2,4,5,7],
+     [3,4,5,8]
+    ],
+    "total_length": 9,
+    "trace_checked": true
+   },
+   "steps": [
+    [1,2,3],
+    [4,2,3],
+    [5,4,3],
+    [6,5,4],
+    [6,7,5],
+    [6,7,8]
+   ],
+   "log": ["Total number of steps: 5"],
+   "checks": {
+    "meets": [],
+    "head_on": [],
+    "non_unit": []
+   },
+   "metrics": {
+    "n": 3,
+    "terminated": "done",
+    "steps_executed": 5,
+    "makespan": 5,
+    "fcs_moves": 5,
+    "total_unit_moves": 9,
+    "total_length": 9,
+    "ell": 3,
+    "n_plus_ell_minus_1": 5,
+    "ell_matched": 3,
+    "within_bound": true,
+    "distance_optimal_execution": true,
+    "meets": 0,
+    "head_on": 0,
+    "non_unit": 0
+   },
+   "exception": null
+  }
+ ],
+ "exception": null
+}

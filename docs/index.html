@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distance Optimal Multi-Agent Formation Transformation</title>
+<meta name="description" content="Interactive demo of distance-optimal formation path planning and scheduling on graphs (Yu and LaValle, IEEE CDC 2012 and CDC 2013), running in the browser.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ru-arcl.github.io/optimal-formation-transformation/">
+<meta property="og:title" content="Distance Optimal Multi-Agent Formation Transformation">
+<meta property="og:description" content="Collision-free, distance-optimal paths for many indistinguishable robots on a graph: our CDC 2012 and CDC 2013 work, running in the browser.">
+<meta property="og:image" content="https://ru-arcl.github.io/optimal-formation-transformation/media/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  /* Apply a saved theme before first paint (no flash). */
+  (function () {
+    try {
+      var t = window.localStorage.getItem('of-demo-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) { /* storage unavailable: follow the system theme */ }
+  })();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%275%27 cy=%278%27 r=%274%27 fill=%27%233b7ddd%27/%3E%3Ccircle cx=%2712%27 cy=%278%27 r=%273%27 fill=%27none%27 stroke=%27%230e9384%27 stroke-width=%271.6%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#controls">Skip to controls</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <div>
+      <p class="eyebrow">Interactive demo · Yu &amp; LaValle, IEEE CDC 2012 and CDC 2013</p>
+      <h1>Distance Optimal Multi-Agent Formation Transformation</h1>
+      <p class="lede">We move <em>n</em> indistinguishable robots on a graph into a new formation along
+        paths of <em>minimum total distance</em>, without collisions, in at most <em>n&nbsp;+&nbsp;ℓ&nbsp;−&nbsp;1</em>
+        steps: the algorithms of our CDC&nbsp;2012 and CDC&nbsp;2013 papers, computed live in your browser.</p>
+    </div>
+    <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark theme">
+      <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+      <span class="theme-label" id="theme-label">Dark</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="card viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <div>
+        <h2 class="viewer-title" id="viewer-title">Loading…</h2>
+        <p class="viewer-sub" id="viewer-sub"></p>
+      </div>
+      <span class="pill idle" id="status-pill">Computing…</span>
+    </div>
+
+    <div class="banner bad" id="banner" hidden role="alert">
+      <div class="banner-body">
+        <p class="banner-title" id="banner-title"></p>
+        <p class="banner-msg" id="banner-msg"></p>
+        <p class="banner-note" id="banner-note"></p>
+      </div>
+      <button type="button" class="btn small" id="banner-fix">Show the fixed version</button>
+    </div>
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="view" role="img" aria-label="Grid with robots"></canvas>
+    </div>
+    <noscript><p class="noscript">This demo needs JavaScript.</p></noscript>
+
+    <div class="transport" role="group" aria-label="Playback">
+      <div class="t-buttons">
+        <button type="button" class="btn icon" id="btn-back" aria-label="Step back" title="Step back (←)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.2v14H6zM20 5.6v12.8L9.6 12z"/></svg>
+        </button>
+        <button type="button" class="btn icon primary" id="btn-play" aria-label="Play" title="Play / pause (Space)">
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4L19 12z"/></svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>
+        </button>
+        <button type="button" class="btn icon" id="btn-fwd" aria-label="Step forward" title="Step forward (→)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.8 5H18v14h-2.2zM4 5.6v12.8L14.4 12z"/></svg>
+        </button>
+      </div>
+      <div class="t-scrub">
+        <label for="scrub" class="visually-hidden">Time step</label>
+        <input type="range" id="scrub" min="0" max="0" step="1" value="0">
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+      </div>
+      <div class="t-meta">
+        <span class="time-readout" id="time-readout" aria-live="off">t <b>0</b> / 0</span>
+        <label class="select-inline"><span class="visually-hidden">Speed</span>
+          <select id="speed" title="Playback speed (steps per second)">
+            <option value="1">1 step/s</option>
+            <option value="2">2 steps/s</option>
+            <option value="4">4 steps/s</option>
+            <option value="8">8 steps/s</option>
+            <option value="16">16 steps/s</option>
+            <option value="32">32 steps/s</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <ul class="legend" aria-label="Legend">
+      <li><svg viewBox="0 0 18 14" aria-hidden="true"><circle class="lg-agent" cx="9" cy="7" r="5"/></svg>robot</li>
+      <li><svg viewBox="0 0 18 14" aria-hidden="true"><circle class="lg-goal" cx="9" cy="7" r="5"/></svg>goal</li>
+      <li><svg viewBox="0 0 18 14" aria-hidden="true"><path class="lg-path" d="M1 11h7V3h9"/></svg>remaining path</li>
+      <li><svg viewBox="0 0 18 14" aria-hidden="true"><rect class="lg-hole-bg" x="3" y="1" width="12" height="12" rx="1"/><path class="lg-hole" d="M6 4l6 6M12 4l-6 6"/></svg>hole (no vertex)</li>
+      <li><svg viewBox="0 0 18 14" aria-hidden="true"><circle class="lg-meet" cx="9" cy="7" r="5.6"/><circle class="lg-meet-dot" cx="9" cy="7" r="2.4"/></svg>collision (two robots meet)</li>
+    </ul>
+
+    <dl class="stats" id="stats" aria-label="Result">
+      <div class="stat"><dt>Robots <i>n</i></dt><dd class="value" id="st-n">–</dd><dd class="sub" id="st-n-sub"></dd></div>
+      <div class="stat"><dt>Total distance</dt><dd class="value" id="st-dist">–</dd><dd class="sub" id="st-dist-sub"></dd></div>
+      <div class="stat"><dt>Makespan</dt><dd class="value" id="st-makespan">–</dd>
+        <dd class="meter" aria-hidden="true"><i id="st-meter"></i></dd><dd class="sub" id="st-makespan-sub"></dd></div>
+      <div class="stat"><dt>Bound <i>n</i> + ℓ − 1</dt><dd class="value" id="st-bound">–</dd><dd class="sub" id="st-bound-sub"></dd></div>
+      <div class="stat"><dt>Collisions</dt><dd class="value" id="st-coll">–</dd><dd class="sub" id="st-coll-sub"></dd></div>
+    </dl>
+    <p class="timing" id="timing"></p>
+  </section>
+
+  <div class="side" id="controls">
+    <section class="card panel" aria-labelledby="scenario-h">
+      <h2 id="scenario-h">Scenario</h2>
+      <div class="field">
+        <label for="map">Map</label>
+        <select id="map" aria-describedby="map-hint">
+          <optgroup label="From the papers">
+            <option value="paper-example">Paper example (CDC'12/'13 Fig. 1)</option>
+          </optgroup>
+          <optgroup label="Original demo (CDC'12 code)">
+            <option value="uiuc">UIUC letters (27 robots)</option>
+            <option value="uiuc2">UIUC small (8 robots)</option>
+            <option value="cambridge-champaign-video">CAMBRIDGE ↔ CHAMPAIGN (video)</option>
+            <option value="cambridge-champaign">CAMBRIDGE ↔ CHAMPAIGN</option>
+            <option value="siebel-talbot">SIEBEL ↔ TALBOT</option>
+            <option value="urbana-maui">URBANA ↔ CDC-MAUI</option>
+            <option value="champaign-pittsburgh">CHAMPAIGN ↔ PITTSBURGH</option>
+            <option value="evanston-cambridge">EVANSTON ↔ CAMBRIDGE</option>
+            <option value="minnesota-cambridge">MINNESOTA ↔ CAMBRIDGE</option>
+            <option value="buffalo-boston">BUFFALO ↔ BOSTON</option>
+          </optgroup>
+          <optgroup label="Random">
+            <option value="random">Random grid</option>
+          </optgroup>
+        </select>
+        <p class="hint" id="map-hint"></p>
+      </div>
+
+      <div class="field" id="stage-field">
+        <label for="stage">Stage</label>
+        <select id="stage"></select>
+      </div>
+
+      <div id="random-fields" hidden>
+        <div class="grid-2">
+          <div class="field"><label for="rows">Rows</label><input type="number" id="rows" min="2" max="60" step="1" inputmode="numeric"></div>
+          <div class="field"><label for="cols">Columns</label><input type="number" id="cols" min="2" max="80" step="1" inputmode="numeric"></div>
+          <div class="field"><label for="agents">Robots</label><input type="number" id="agents" min="1" max="800" step="1" inputmode="numeric"></div>
+          <div class="field"><label for="holes">Holes (%)</label><input type="number" id="holes" min="0" max="60" step="1" inputmode="numeric"></div>
+        </div>
+      </div>
+
+      <div class="field" id="seed-field">
+        <label for="seed" id="seed-label">Seed</label>
+        <div class="grid-2" style="grid-template-columns: 1fr auto; gap: 8px;">
+          <input type="number" id="seed" min="0" max="2147483647" step="1" inputmode="numeric" aria-describedby="seed-hint">
+          <button type="button" class="btn" id="btn-reseed" title="Next seed">Next seed</button>
+        </div>
+        <p class="hint" id="seed-hint"></p>
+      </div>
+
+      <label class="switch" for="auto">
+        <input type="checkbox" id="auto">
+        <span>Auto-advance<small id="auto-hint">Cycle through the stages like the original GUI.</small></span>
+      </label>
+    </section>
+
+    <section class="card panel" aria-labelledby="algo-h">
+      <h2 id="algo-h">Algorithm</h2>
+      <div class="field">
+        <label for="method">Scheduler</label>
+        <select id="method" aria-describedby="method-hint">
+          <option value="ordered_move">Ordered move (CDC'12 code)</option>
+          <option value="schedule5">Schedule 5 (CDC'12)</option>
+          <option value="algorithm2">Algorithm 2 (CDC'13)</option>
+          <option value="distributed">Distributed (CDC'13 code)</option>
+        </select>
+        <p class="hint" id="method-hint"></p>
+      </div>
+      <fieldset class="field segmented-wrap" style="border:0; padding:0; margin:12px 0 0; min-width:0" aria-describedby="compat-hint">
+        <legend class="field-label" style="margin-bottom:4px">Code version</legend>
+        <div class="segmented" title="Original reproduces our 2011-13 Java code exactly under our reference configuration, including its collision bugs; Fixed repairs the collisions, crashes and other bugs we found, keeping a few behaviours that cause no collision, such as the lazy goal switch of the distributed scheduler (Q3).">
+          <label id="lab-fixed"><input type="radio" name="compat" value="fixed" id="compat-fixed">Fixed</label>
+          <label id="lab-original"><input type="radio" name="compat" value="original" id="compat-original">Original code</label>
+        </div>
+        <p class="hint" id="compat-hint"></p>
+      </fieldset>
+    </section>
+
+  </div>
+</main>
+
+<section class="wrap explainer" aria-label="About this demo">
+  <div class="explainer-grid">
+    <article class="card prose">
+      <h2>What you are seeing</h2>
+      <p>The faint lattice is a graph: every dot is a vertex where one robot fits, every line an edge it can
+        cross in one time step. Holes (obstacles) have no vertex and are marked ×. Filled discs are the robots,
+        hollow rings are the goal vertices of the target formation, and the lines are the parts of the paths
+        the robots have yet to travel. The robots are indistinguishable, so it does not matter which robot ends
+        on which goal.</p>
+      <h3>Planning (CDC'12, Algorithm&nbsp;1)</h3>
+      <p>We compute a shortest path from every start to every goal, pick the start-goal assignment with the
+        minimum total length (a min-cost matching), and then re-pair the paths inside the graph they span
+        (Lemma&nbsp;6) so that they can be executed one after another without blocking each other. The total
+        distance stays minimal; the <b>Total distance</b> line compares it with an independently computed optimum.</p>
+      <h3>Scheduling</h3>
+      <ul>
+        <li><b>Ordered move</b>: the heuristic the original CDC'12 Java demo ran; robots move in the Lemma&nbsp;6
+          order whenever their next vertex is free.</li>
+        <li><b>Schedule 5</b> (CDC'12): robot <i>i</i> departs at time <i>i</i> − 1. Slow but simple; it is how
+          the bound is proved.</li>
+        <li><b>Algorithm 2</b> (CDC'13): uses the vertex ordering induced by the shortest path set to let
+          robots move concurrently.</li>
+        <li><b>Distributed</b>: the CDC'13 distributed schedule as implemented in the original code; each robot
+          needs only local information.</li>
+      </ul>
+      <p>Schedule 5 is proven to finish within <b><i>n</i> + ℓ − 1</b> steps, where ℓ is the largest start-goal
+        distance, and the bound is tight in the worst case. Algorithm 2 comes with the same bound (CDC'13
+        Theorem 11); its pseudocode leaves a few choices open, and we test our resolution of them against the
+        bound. For the ordered-move heuristic and the
+        distributed schedule as implemented, the bound is not proven, but we have never observed it exceeded.
+        In practice the makespan is far below it.</p>
+      <h3>Fixed vs. original code</h3>
+      <p><b>Original code</b> reproduces our 2011-13 Java code step by step, including its bugs, under our
+        reference configuration (JDK 17 and our reconstruction of a lost matching library; see the
+        <a href="https://github.com/ru-arcl/optimal-formation-transformation#differences-from-our-original-code">README</a>):
+        in ordered move two robots can end up on the same vertex (a <span style="color:var(--bad);font-weight:600">meet</span>,
+        drawn as a red ring with a mark on the timeline), the distributed scheduler can grant one vertex twice, and
+        when a random grid has no room for the requested robots its set-up would retry forever, which we detect
+        and report. <b>Fixed</b> repairs the collisions, crashes and other bugs we found and, on the same
+        instance, returns identical results wherever the original was correct. On some maps the two versions
+        draw different instances (the original's random band of holes and its random start/goal pairs have
+        bugs of their own, Q7 and Q8); the page says so under <b>Code version</b>. A few behaviours that cause no collision are kept deliberately, such as the lazy goal switch
+        (<a href="https://github.com/ru-arcl/optimal-formation-transformation/blob/main/docs/notes/original-code-issues.md#q3">Q3</a>) of the distributed scheduler, which is slower than Algorithm 2. The CAMBRIDGE ↔ CHAMPAIGN
+        run in our 2012 demo video shows such a meet, too.</p>
+      <p class="muted">Keyboard: <kbd>Space</kbd> play/pause, <kbd>←</kbd> <kbd>→</kbd> step, <kbd>Home</kbd>
+        <kbd>End</kbd> jump. The address bar keeps the current settings, so you can share a link to them.</p>
+    </article>
+
+    <aside class="card prose" aria-labelledby="refs-h">
+      <h2 id="refs-h">Papers and code</h2>
+      <ol class="refs">
+        <li>J. Yu and S. M. LaValle. <b>Distance optimal formation control on graphs with a tight convergence
+          time guarantee.</b> <span class="venue">51st IEEE Conference on Decision and Control (CDC), Maui,
+          2012, pp. 4023-4028.</span></li>
+        <li>J. Yu and S. M. LaValle. <b>Shortest path set induced vertex ordering and its application to
+          distributed distance optimal formation path planning and control on graphs.</b> <span class="venue">52nd
+          IEEE Conference on Decision and Control (CDC), Florence, 2013, pp. 2775-2780.</span></li>
+      </ol>
+      <p>Bibliographic details, the Python package this demo mirrors exactly, and the tests are in the
+        <a href="https://github.com/ru-arcl/optimal-formation-transformation#readme">repository README</a>.</p>
+      <ul>
+        <li><a href="https://github.com/ru-arcl/optimal-formation-transformation">Source code on GitHub</a></li>
+        <li><a href="https://github.com/ru-arcl/optimal-formation-transformation/blob/main/docs/notes/original-code-issues.md">Bugs we found in the original code</a></li>
+        <li><a href="https://github.com/ru-arcl/optimal-formation-transformation/blob/main/docs/notes/paper-errata.md">Errata for the two papers</a></li>
+        <li><a href="https://github.com/ru-arcl/optimal-formation-transformation/blob/main/docs/notes/maps-provenance.md">Where the maps come from</a></li>
+      </ul>
+      <p class="muted">Everything runs locally in this page; nothing is sent anywhere.</p>
+    </aside>
+  </div>
+</section>
+
+<footer class="wrap site-footer">
+  <p>© 2012-2026 Algorithmic Robotics and Control Lab (ARC Lab), Rutgers University ·
+    <a href="https://github.com/ru-arcl/optimal-formation-transformation/blob/main/LICENSE">BSD 3-Clause license</a></p>
+</footer>
+
+<div class="visually-hidden" id="live" aria-live="polite"></div>
+<!-- Phones: the viewer is far above the controls, so a compact status follows the controls
+     whenever the viewer is scrolled out of sight (screen readers get the live region instead). -->
+<div class="mini-status" id="mini-status" hidden>
+  <span class="pill idle" id="mini-pill" aria-hidden="true"></span>
+  <span class="mini-text" id="mini-text" aria-hidden="true"></span>
+  <button type="button" class="btn small" id="mini-show" aria-label="Show the robots">Show</button>
+</div>
+
+<script src="js/maps-data.js"></script>
+<script src="js/engine/_java.js"></script>
+<script src="js/engine/graph.js"></script>
+<script src="js/engine/bfs.js"></script>
+<script src="js/engine/matching.js"></script>
+<script src="js/engine/planning.js"></script>
+<script src="js/engine/ordering.js"></script>
+<script src="js/engine/check.js"></script>
+<script src="js/engine/schedulers/common.js"></script>
+<script src="js/engine/schedulers/ordered_move.js"></script>
+<script src="js/engine/schedulers/schedule5.js"></script>
+<script src="js/engine/schedulers/algorithm2.js"></script>
+<script src="js/engine/schedulers/distributed.js"></script>
+<script src="js/engine/api.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

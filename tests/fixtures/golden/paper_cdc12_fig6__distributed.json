@@ -1,0 +1,176 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "paper_cdc12_fig6__distributed",
+  "variant": "distributed",
+  "scheduler": "distributed",
+  "tiebreak": "hungarian",
+  "seed": null,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "paper_cdc12_fig6__distributed",
+  "variant": "distributed",
+  "graph": {
+   "vertices": ["0,0","1,0","2,0","3,0","4,0","4,1","4,2","4,3","3,3","2,3","1,3","0,3","0,2","0,1"],
+   "edges": [
+    ["0,0","1,0"],
+    ["1,0","2,0"],
+    ["2,0","3,0"],
+    ["3,0","4,0"],
+    ["4,0","4,1"],
+    ["4,1","4,2"],
+    ["4,2","4,3"],
+    ["4,3","3,3"],
+    ["3,3","2,3"],
+    ["2,3","1,3"],
+    ["1,3","0,3"],
+    ["0,3","0,2"],
+    ["0,2","0,1"],
+    ["0,1","0,0"]
+   ]
+  },
+  "pairs": [
+   ["0,0","2,0"],
+   ["3,0","4,1"],
+   ["4,2","3,3"],
+   ["2,3","0,3"]
+  ]
+ },
+ "graph": {
+  "kind": "custom",
+  "vertices": ["0,0","1,0","2,0","3,0","4,0","4,1","4,2","4,3","3,3","2,3","1,3","0,3","0,2","0,1"],
+  "edges": [
+   ["0,0","1,0"],
+   ["1,0","2,0"],
+   ["2,0","3,0"],
+   ["3,0","4,0"],
+   ["4,0","4,1"],
+   ["4,1","4,2"],
+   ["4,2","4,3"],
+   ["4,3","3,3"],
+   ["3,3","2,3"],
+   ["2,3","1,3"],
+   ["1,3","0,3"],
+   ["0,3","0,2"],
+   ["0,2","0,1"],
+   ["0,1","0,0"]
+  ],
+  "id_rule": "id = 1 + index in vertices; edges added in order as a->b then b->a",
+  "num_vertices": 14,
+  "adjacency": [
+   [1,[2,14]],
+   [2,[1,3]],
+   [3,[2,4]],
+   [4,[3,5]],
+   [5,[4,6]],
+   [6,[5,7]],
+   [7,[6,8]],
+   [8,[7,9]],
+   [9,[8,10]],
+   [10,[9,11]],
+   [11,[10,12]],
+   [12,[11,13]],
+   [13,[12,14]],
+   [14,[1,13]]
+  ]
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [
+     [1,3],
+     [4,6],
+     [7,9],
+     [10,12]
+    ],
+    "rejected_attempts": 0,
+    "rejected": []
+   },
+   "log_setup": [],
+   "plan": {
+    "S": [1,4,7,10],
+    "T": [3,6,9,12],
+    "dist_sha256": "a834abf42faa0f628c635da29728c938a3fd38fcca1089bfaa7a1655cbcce387",
+    "pss_sha256": "2c468fda933347234ca125a27a819dd958025534a6a7f30cf49ee98ff7b25e23",
+    "dist": [
+     [2,5,6,3],
+     [1,2,5,6],
+     [4,1,2,5],
+     [7,4,1,2]
+    ],
+    "matching": [3,0,1,2],
+    "matched_paths": [
+     [1,14,13,12],
+     [4,3],
+     [7,6],
+     [10,9]
+    ],
+    "total_length": 6,
+    "ell_matched": 3
+   },
+   "lemma6": null,
+   "steps": [
+    [1,4,7,10],
+    [14,3,6,9],
+    [13,3,6,9],
+    [12,3,6,9]
+   ],
+   "events": [
+    {
+     "t": 1,
+     "swaps": [],
+     "requests": [],
+     "movers": [0,1,2,3],
+     "log": ["Agent 1 will move.","Agent 2 will move.","Agent 3 will move.","Agent 4 will move."]
+    },
+    {
+     "t": 2,
+     "swaps": [],
+     "requests": [],
+     "movers": [0],
+     "log": ["Agent 1 will move."]
+    },
+    {
+     "t": 3,
+     "swaps": [],
+     "requests": [],
+     "movers": [0],
+     "log": ["Agent 1 will move."]
+    }
+   ],
+   "log": ["Updating targets for agents to achieve distance optimality.","Total number of steps: 3"],
+   "checks": {
+    "meets": [],
+    "head_on": [],
+    "non_unit": []
+   },
+   "metrics": {
+    "n": 4,
+    "terminated": "done",
+    "steps_executed": 3,
+    "makespan": 3,
+    "fcs_moves": 3,
+    "total_unit_moves": 6,
+    "total_length": 6,
+    "ell": 7,
+    "n_plus_ell_minus_1": 10,
+    "ell_matched": 3,
+    "within_bound": true,
+    "distance_optimal_execution": true,
+    "meets": 0,
+    "head_on": 0,
+    "non_unit": 0
+   },
+   "exception": null
+  }
+ ],
+ "exception": null
+}

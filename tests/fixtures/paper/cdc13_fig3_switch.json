@@ -1,0 +1,63 @@
+{
+ "source": "YuLav13CDC p.4 (2778) Fig. 3",
+ "figure_reading": "path graph of 6 vertices: u2(red) - black - u1(red) - v1(blue) - black - v2(blue)",
+ "vertices": [
+  "u2",
+  "x1",
+  "u1",
+  "v1",
+  "x2",
+  "v2"
+ ],
+ "edges": [
+  [
+   "u2",
+   "x1"
+  ],
+  [
+   "x1",
+   "u1"
+  ],
+  [
+   "u1",
+   "v1"
+  ],
+  [
+   "v1",
+   "x2"
+  ],
+  [
+   "x2",
+   "v2"
+  ]
+ ],
+ "Q": {
+  "q1": [
+   "u1",
+   "v1"
+  ],
+  "q2": [
+   "u2",
+   "x1",
+   "u1",
+   "v1",
+   "x2",
+   "v2"
+  ]
+ },
+ "paper_claim": "Q cannot be scheduled as is (q1 in the way of q2); switching goals when a1 reaches v1 fixes it",
+ "after_switch_schedule": {
+  "a1": [
+   "u1",
+   "v1",
+   "x2",
+   "v2"
+  ],
+  "a2": [
+   "u2",
+   "x1",
+   "u1",
+   "v1"
+  ]
+ }
+}

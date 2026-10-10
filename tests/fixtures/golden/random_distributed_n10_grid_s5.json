@@ -1,0 +1,204 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "random_distributed_n10_grid_s5",
+  "variant": "distributed",
+  "scheduler": "distributed",
+  "tiebreak": "hungarian",
+  "seed": 5,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "random_distributed_n10_grid_s5",
+  "variant": "distributed",
+  "seed": 5,
+  "builder": {
+   "call": "createGridSystem",
+   "rows": 21,
+   "cols": 21,
+   "n": 10,
+   "grid": true
+  }
+ },
+ "graph": {
+  "kind": "grid",
+  "rows": 21,
+  "cols": 21,
+  "removed": [],
+  "num_vertices": 441
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [
+     [37,200],
+     [304,321],
+     [404,103],
+     [208,429],
+     [124,258],
+     [32,295],
+     [157,49],
+     [302,5],
+     [370,286],
+     [300,210]
+    ],
+    "rejected_attempts": 1,
+    "rejected": [
+     [4,4,0,14]
+    ]
+   },
+   "log_setup": [],
+   "plan": {
+    "S": [37,304,404,208,124,32,157,302,370,300],
+    "T": [200,321,103,429,258,295,49,5,286,210],
+    "dist_sha256": "be854b63a5e15c3b1c347c08ae4d0ff3d5c438d18fcd00b5f74a11be01a99314",
+    "pss_sha256": "da2d1f9935e19a061606b31fa1792d9777b7a254e3fca99dc6d678ebdbea17a0",
+    "dist": [
+     [13,24,6,26,21,28,10,12,15,13],
+     [6,5,19,7,6,9,15,19,4,16],
+     [16,5,29,5,8,9,19,19,14,26],
+     [8,19,5,21,16,23,19,23,10,2],
+     [12,23,1,25,20,27,15,19,14,6],
+     [8,19,11,21,16,23,5,7,14,18],
+     [3,12,12,14,9,16,8,12,9,13],
+     [8,3,21,7,4,7,13,17,6,18],
+     [10,9,19,7,12,15,21,25,4,16],
+     [10,1,23,9,2,5,13,15,8,20]
+    ],
+    "matching": [6,4,3,9,2,7,0,1,8,5],
+    "matched_paths": [
+     [37,36,35,34,33,32,53,52,51,50,49],
+     [304,283,262,261,260,259,258],
+     [404,405,406,407,408,429],
+     [208,209,210],
+     [124,103],
+     [32,11,10,9,8,7,6,5],
+     [157,178,179,200],
+     [302,323,322,321],
+     [370,349,328,307,286],
+     [300,299,298,297,296,295]
+    ],
+    "total_length": 46,
+    "ell_matched": 10
+   },
+   "lemma6": null,
+   "steps": [
+    [37,304,404,208,124,32,157,302,370,300],
+    [36,283,405,209,103,11,178,323,349,299],
+    [35,262,406,210,103,10,179,322,328,298],
+    [34,261,407,210,103,9,200,321,307,297],
+    [33,260,408,210,103,8,200,321,286,296],
+    [32,259,429,210,103,7,200,321,286,295],
+    [53,258,429,210,103,6,200,321,286,295],
+    [52,258,429,210,103,5,200,321,286,295],
+    [51,258,429,210,103,5,200,321,286,295],
+    [50,258,429,210,103,5,200,321,286,295],
+    [49,258,429,210,103,5,200,321,286,295]
+   ],
+   "events": [
+    {
+     "t": 1,
+     "swaps": [],
+     "requests": [],
+     "movers": [0,1,2,3,4,5,6,7,8,9],
+     "log": ["Agent 1 will move.","Agent 2 will move.","Agent 3 will move.","Agent 4 will move.","Agent 5 will move.","Agent 6 will move.","Agent 7 will move.","Agent 8 will move.","Agent 9 will move.","Agent 10 will move."]
+    },
+    {
+     "t": 2,
+     "swaps": [],
+     "requests": [],
+     "movers": [0,1,2,3,5,6,7,8,9],
+     "log": ["Agent 1 will move.","Agent 2 will move.","Agent 3 will move.","Agent 4 will move.","Agent 6 will move.","Agent 7 will move.","Agent 8 will move.","Agent 9 will move.","Agent 10 will move."]
+    },
+    {
+     "t": 3,
+     "swaps": [],
+     "requests": [],
+     "movers": [0,1,2,5,6,7,8,9],
+     "log": ["Agent 1 will move.","Agent 2 will move.","Agent 3 will move.","Agent 6 will move.","Agent 7 will move.","Agent 8 will move.","Agent 9 will move.","Agent 10 will move."]
+    },
+    {
+     "t": 4,
+     "swaps": [],
+     "requests": [],
+     "movers": [0,1,2,5,8,9],
+     "log": ["Agent 1 will move.","Agent 2 will move.","Agent 3 will move.","Agent 6 will move.","Agent 9 will move.","Agent 10 will move."]
+    },
+    {
+     "t": 5,
+     "swaps": [],
+     "requests": [],
+     "movers": [0,1,2,5,9],
+     "log": ["Agent 1 will move.","Agent 2 will move.","Agent 3 will move.","Agent 6 will move.","Agent 10 will move."]
+    },
+    {
+     "t": 6,
+     "swaps": [],
+     "requests": [],
+     "movers": [0,1,5],
+     "log": ["Agent 1 will move.","Agent 2 will move.","Agent 6 will move."]
+    },
+    {
+     "t": 7,
+     "swaps": [],
+     "requests": [],
+     "movers": [0,5],
+     "log": ["Agent 1 will move.","Agent 6 will move."]
+    },
+    {
+     "t": 8,
+     "swaps": [],
+     "requests": [],
+     "movers": [0],
+     "log": ["Agent 1 will move."]
+    },
+    {
+     "t": 9,
+     "swaps": [],
+     "requests": [],
+     "movers": [0],
+     "log": ["Agent 1 will move."]
+    },
+    {
+     "t": 10,
+     "swaps": [],
+     "requests": [],
+     "movers": [0],
+     "log": ["Agent 1 will move."]
+    }
+   ],
+   "log": ["Updating targets for agents to achieve distance optimality.","Total number of steps: 10"],
+   "checks": {
+    "meets": [],
+    "head_on": [],
+    "non_unit": []
+   },
+   "metrics": {
+    "n": 10,
+    "terminated": "done",
+    "steps_executed": 10,
+    "makespan": 10,
+    "fcs_moves": 10,
+    "total_unit_moves": 46,
+    "total_length": 46,
+    "ell": 29,
+    "n_plus_ell_minus_1": 38,
+    "ell_matched": 10,
+    "within_bound": true,
+    "distance_optimal_execution": true,
+    "meets": 0,
+    "head_on": 0,
+    "non_unit": 0
+   },
+   "exception": null
+  }
+ ],
+ "exception": null
+}

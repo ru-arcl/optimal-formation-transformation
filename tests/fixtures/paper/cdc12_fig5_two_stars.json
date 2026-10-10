@@ -1,0 +1,363 @@
+{
+ "source": "YuLav12CDC p.4 (4026) Fig. 5 + proof of tightness after Theorem 8",
+ "paper_claim": "all red vertices at distance ell from all blue vertices; n+ell-1 time steps necessary",
+ "figure_reading": "two stars (centers u and w) whose centers are joined by a path (dashed = arbitrary length); the dotted red/blue arcs between leaves denote \"more leaves\", not edges. Figure shows 4 leaves per star.",
+ "instances": [
+  {
+   "n": 4,
+   "center_path_edges": 3,
+   "vertices": [
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "u",
+    "m1",
+    "m2",
+    "w",
+    "b1",
+    "b2",
+    "b3",
+    "b4"
+   ],
+   "edges": [
+    [
+     "r1",
+     "u"
+    ],
+    [
+     "r2",
+     "u"
+    ],
+    [
+     "r3",
+     "u"
+    ],
+    [
+     "r4",
+     "u"
+    ],
+    [
+     "u",
+     "m1"
+    ],
+    [
+     "m1",
+     "m2"
+    ],
+    [
+     "m2",
+     "w"
+    ],
+    [
+     "w",
+     "b1"
+    ],
+    [
+     "w",
+     "b2"
+    ],
+    [
+     "w",
+     "b3"
+    ],
+    [
+     "w",
+     "b4"
+    ]
+   ],
+   "starts": [
+    "r1",
+    "r2",
+    "r3",
+    "r4"
+   ],
+   "goals": [
+    "b1",
+    "b2",
+    "b3",
+    "b4"
+   ],
+   "ell": 5,
+   "expected_min_makespan": 8
+  },
+  {
+   "n": 3,
+   "center_path_edges": 1,
+   "vertices": [
+    "r1",
+    "r2",
+    "r3",
+    "u",
+    "w",
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "edges": [
+    [
+     "r1",
+     "u"
+    ],
+    [
+     "r2",
+     "u"
+    ],
+    [
+     "r3",
+     "u"
+    ],
+    [
+     "u",
+     "w"
+    ],
+    [
+     "w",
+     "b1"
+    ],
+    [
+     "w",
+     "b2"
+    ],
+    [
+     "w",
+     "b3"
+    ]
+   ],
+   "starts": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "goals": [
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "ell": 3,
+   "expected_min_makespan": 5
+  },
+  {
+   "n": 3,
+   "center_path_edges": 2,
+   "vertices": [
+    "r1",
+    "r2",
+    "r3",
+    "u",
+    "m1",
+    "w",
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "edges": [
+    [
+     "r1",
+     "u"
+    ],
+    [
+     "r2",
+     "u"
+    ],
+    [
+     "r3",
+     "u"
+    ],
+    [
+     "u",
+     "m1"
+    ],
+    [
+     "m1",
+     "w"
+    ],
+    [
+     "w",
+     "b1"
+    ],
+    [
+     "w",
+     "b2"
+    ],
+    [
+     "w",
+     "b3"
+    ]
+   ],
+   "starts": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "goals": [
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "ell": 4,
+   "expected_min_makespan": 6
+  },
+  {
+   "n": 2,
+   "center_path_edges": 1,
+   "vertices": [
+    "r1",
+    "r2",
+    "u",
+    "w",
+    "b1",
+    "b2"
+   ],
+   "edges": [
+    [
+     "r1",
+     "u"
+    ],
+    [
+     "r2",
+     "u"
+    ],
+    [
+     "u",
+     "w"
+    ],
+    [
+     "w",
+     "b1"
+    ],
+    [
+     "w",
+     "b2"
+    ]
+   ],
+   "starts": [
+    "r1",
+    "r2"
+   ],
+   "goals": [
+    "b1",
+    "b2"
+   ],
+   "ell": 3,
+   "expected_min_makespan": 4
+  },
+  {
+   "n": 1,
+   "center_path_edges": 1,
+   "vertices": [
+    "r1",
+    "u",
+    "w",
+    "b1"
+   ],
+   "edges": [
+    [
+     "r1",
+     "u"
+    ],
+    [
+     "u",
+     "w"
+    ],
+    [
+     "w",
+     "b1"
+    ]
+   ],
+   "starts": [
+    "r1"
+   ],
+   "goals": [
+    "b1"
+   ],
+   "ell": 3,
+   "expected_min_makespan": 3
+  },
+  {
+   "n": 5,
+   "center_path_edges": 2,
+   "vertices": [
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "r5",
+    "u",
+    "m1",
+    "w",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5"
+   ],
+   "edges": [
+    [
+     "r1",
+     "u"
+    ],
+    [
+     "r2",
+     "u"
+    ],
+    [
+     "r3",
+     "u"
+    ],
+    [
+     "r4",
+     "u"
+    ],
+    [
+     "r5",
+     "u"
+    ],
+    [
+     "u",
+     "m1"
+    ],
+    [
+     "m1",
+     "w"
+    ],
+    [
+     "w",
+     "b1"
+    ],
+    [
+     "w",
+     "b2"
+    ],
+    [
+     "w",
+     "b3"
+    ],
+    [
+     "w",
+     "b4"
+    ],
+    [
+     "w",
+     "b5"
+    ]
+   ],
+   "starts": [
+    "r1",
+    "r2",
+    "r3",
+    "r4",
+    "r5"
+   ],
+   "goals": [
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "b5"
+   ],
+   "ell": 4,
+   "expected_min_makespan": 8
+  }
+ ]
+}

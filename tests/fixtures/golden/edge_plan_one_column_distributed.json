@@ -1,0 +1,74 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "edge_plan_one_column_distributed",
+  "variant": "distributed",
+  "scheduler": "distributed",
+  "tiebreak": "hungarian",
+  "seed": 5,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "edge_plan_one_column_distributed",
+  "variant": "distributed",
+  "seed": 5,
+  "builder": {
+   "call": "createGridSystem",
+   "rows": 4,
+   "cols": 1,
+   "n": 1,
+   "grid": true
+  }
+ },
+ "graph": {
+  "kind": "grid",
+  "rows": 4,
+  "cols": 1,
+  "removed": [],
+  "num_vertices": 4,
+  "adjacency": [
+   [1,[]],
+   [2,[]],
+   [3,[]],
+   [4,[]]
+  ]
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [
+     [3,2]
+    ],
+    "rejected_attempts": 0,
+    "rejected": []
+   },
+   "log_setup": [],
+   "plan": {
+    "S": [3],
+    "T": [2]
+   },
+   "lemma6": null,
+   "exception": {
+    "class": "java.lang.ArrayIndexOutOfBoundsException",
+    "message": "Index 0 out of bounds for length 0",
+    "phase": "plan",
+    "step": null,
+    "at": ["projects.formation.distributed.schedule.system.FormationControlSystem.computeAllPairsShortestPaths:376","projects.formation.distributed.schedule.system.FormationControlSystem.getShortestPathSet:338","projects.formation.distributed.schedule.system.FormationControlSystem.createGridSystem:86"]
+   }
+  }
+ ],
+ "exception": {
+  "class": "java.lang.ArrayIndexOutOfBoundsException",
+  "message": "Index 0 out of bounds for length 0",
+  "phase": "plan",
+  "step": null,
+  "at": ["projects.formation.distributed.schedule.system.FormationControlSystem.computeAllPairsShortestPaths:376","projects.formation.distributed.schedule.system.FormationControlSystem.getShortestPathSet:338","projects.formation.distributed.schedule.system.FormationControlSystem.createGridSystem:86"]
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "edge_setup_holes_all_distributed",
+  "variant": "distributed",
+  "scheduler": "distributed",
+  "tiebreak": "hungarian",
+  "seed": 1,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "edge_setup_holes_all_distributed",
+  "variant": "distributed",
+  "seed": 1,
+  "graph": {
+   "rows": 2,
+   "cols": 2,
+   "holes": {
+    "pct": 1.0
+   }
+  }
+ },
+ "graph": null,
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [],
+    "rejected_attempts": 0,
+    "rejected": []
+   },
+   "log_setup": [],
+   "plan": null,
+   "lemma6": null,
+   "exception": {
+    "class": "java.lang.NullPointerException",
+    "message": "Cannot invoke \"java.util.Set.size()\" because \"<local2>\" is null",
+    "phase": "setup",
+    "step": null,
+    "at": ["projects.formation.distributed.schedule.system.Graph.isConnectedWithoutVertex:323","projects.formation.distributed.schedule.system.Graph.createGeneric2DGridGraphWithHoles:390"]
+   }
+  }
+ ],
+ "exception": {
+  "class": "java.lang.NullPointerException",
+  "message": "Cannot invoke \"java.util.Set.size()\" because \"<local2>\" is null",
+  "phase": "setup",
+  "step": null,
+  "at": ["projects.formation.distributed.schedule.system.Graph.isConnectedWithoutVertex:323","projects.formation.distributed.schedule.system.Graph.createGeneric2DGridGraphWithHoles:390"]
+ }
+}

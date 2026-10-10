@@ -1,0 +1,84 @@
+{
+ "source": [
+  "YuLav12CDC p.5 (4027) Table II",
+  "YuLav12CDC p.5 (4027) Table III"
+ ],
+ "note": "reported claims, not fixtures to match exactly (hardware/JVM dependent / random instances)",
+ "table2_runtime_seconds": {
+  "source": "YuLav12CDC p.5 (4027) Table II; 2D grids, random starts/goals, avg of 5 runs, std < 2%",
+  "agents": [
+   10,
+   25,
+   50,
+   100,
+   250,
+   500,
+   1000
+  ],
+  "rows": {
+   "400": [
+    0.02,
+    0.03,
+    0.04,
+    0.08,
+    null,
+    null,
+    null
+   ],
+   "1600": [
+    0.03,
+    0.03,
+    0.08,
+    0.14,
+    0.52,
+    1.98,
+    null
+   ],
+   "10000": [
+    0.1,
+    0.19,
+    0.38,
+    0.91,
+    2.48,
+    6.58,
+    23.44
+   ],
+   "250000": [
+    4.64,
+    8.31,
+    16.01,
+    30.8,
+    78.21,
+    188.0,
+    391.2
+   ]
+  },
+  "hardware": "Java 1.6, Intel Core 2 Quad 3.0 GHz single core, 3GB JVM heap",
+  "text_claim": "24 seconds for 1000 agents on a 10000 vertex graph (table: 23.44)"
+ },
+ "table3_avg_convergence_steps": {
+  "source": "YuLav12CDC p.5 (4027) Table III; 21x21 grid, random starts/goals, avg of 10 runs, compressed Schedule 5 heuristic",
+  "agents": [
+   10,
+   20,
+   50,
+   75,
+   100,
+   150,
+   200
+  ],
+  "time_steps": [
+   15.2,
+   13.1,
+   10.9,
+   9.6,
+   8.6,
+   7.2,
+   5.9
+  ],
+  "text_claims": [
+   "n+ell-1 bound is about 100 steps for 75 agents",
+   "on average only 10 steps necessary (75 agents)"
+  ]
+ }
+}

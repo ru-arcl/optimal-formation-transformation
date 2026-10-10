@@ -1,0 +1,409 @@
+{
+ "source": "YuLav12CDC p.4 (4026) Fig. 6 + proof of Proposition 9",
+ "figure_reading": "14-vertex cycle drawn as a rectangle (5 vertices per long side, 4 per short side incl. corners). Coordinates are drawing positions (x right, y down), not a grid graph.",
+ "vertices_cycle_order": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   2,
+   0
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   4,
+   0
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   4,
+   3
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   1
+  ]
+ ],
+ "edges": [
+  {
+   "e": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "style": "dashed"
+  },
+  {
+   "e": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "style": "dashed"
+  },
+  {
+   "e": [
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "style": "solid"
+  },
+  {
+   "e": [
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "style": "dashed"
+  },
+  {
+   "e": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ]
+   ],
+   "style": "dashed"
+  },
+  {
+   "e": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "style": "solid"
+  },
+  {
+   "e": [
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "style": "dashed"
+  },
+  {
+   "e": [
+    [
+     4,
+     3
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "style": "dashed"
+  },
+  {
+   "e": [
+    [
+     3,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "style": "solid"
+  },
+  {
+   "e": [
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "style": "dashed"
+  },
+  {
+   "e": [
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "style": "dashed"
+  },
+  {
+   "e": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "style": "solid"
+  },
+  {
+   "e": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "style": "solid"
+  },
+  {
+   "e": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "style": "solid"
+  }
+ ],
+ "starts_red": [
+  [
+   0,
+   0
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   4,
+   2
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "goals_blue": [
+  [
+   2,
+   0
+  ],
+  [
+   4,
+   1
+  ],
+  [
+   3,
+   3
+  ],
+  [
+   0,
+   3
+  ]
+ ],
+ "solid_paths": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  [
+   [
+    3,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  [
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  [
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    3
+   ]
+  ]
+ ],
+ "dashed_paths": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  [
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  [
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    3,
+    3
+   ]
+  ],
+  [
+   [
+    2,
+    3
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    3
+   ]
+  ]
+ ],
+ "paper_claims": {
+  "solid_total": 6,
+  "solid_lengths": [
+   3,
+   1,
+   1,
+   1
+  ],
+  "solid_makespan": 3,
+  "dashed_total": 8,
+  "dashed_lengths": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "dashed_makespan": 2
+ },
+ "cosmetic_note": "reds (4,2),(2,3) are drawn in a darker red rgb(75%,13.5%,16.2%) than (0,0),(3,0) rgb(92.9%,11%,14.1%); no semantic meaning stated"
+}

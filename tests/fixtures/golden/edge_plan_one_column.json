@@ -1,0 +1,80 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "edge_plan_one_column",
+  "variant": "central",
+  "scheduler": "ordered_move",
+  "tiebreak": "lexmin",
+  "seed": 641251402,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "edge_plan_one_column",
+  "variant": "central",
+  "seed": 641251402,
+  "tiebreak": "lexmin",
+  "builder": {
+   "call": "createGridSystem2",
+   "rows": 5,
+   "cols": 1,
+   "n": 1,
+   "grid": false
+  }
+ },
+ "graph": {
+  "kind": "grid",
+  "rows": 5,
+  "cols": 1,
+  "removed": [
+   [0,3]
+  ],
+  "num_vertices": 4,
+  "adjacency": [],
+  "removed_order": [
+   [0,3]
+  ],
+  "hole_attempts": 1,
+  "removed_order_verified": true
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [
+     [3,5]
+    ],
+    "rejected_attempts": 2,
+    "rejected": [
+     [3,0,1,0],
+     [2,0,3,0]
+    ]
+   },
+   "log_setup": [],
+   "plan": {
+    "S": [3],
+    "T": [5]
+   },
+   "lemma6": null,
+   "exception": {
+    "class": "java.lang.ArrayIndexOutOfBoundsException",
+    "message": "Index 0 out of bounds for length 0",
+    "phase": "plan",
+    "step": null,
+    "at": ["projects.formation.system.FormationControlSystem.computeAllPairsShortestPaths:3439","projects.formation.system.FormationControlSystem.getShortestPathSet:3401","projects.formation.system.FormationControlSystem.createGridSystem2:630"]
+   }
+  }
+ ],
+ "exception": {
+  "class": "java.lang.ArrayIndexOutOfBoundsException",
+  "message": "Index 0 out of bounds for length 0",
+  "phase": "plan",
+  "step": null,
+  "at": ["projects.formation.system.FormationControlSystem.computeAllPairsShortestPaths:3439","projects.formation.system.FormationControlSystem.getShortestPathSet:3401","projects.formation.system.FormationControlSystem.createGridSystem2:630"]
+ }
+}

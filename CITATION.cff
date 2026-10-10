@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the papers below (the software reproduces and extends them)."
+title: "Distance Optimal Multi-Agent Formation Transformation"
+type: software
+authors:
+  - family-names: Yu
+    given-names: Jingjin
+  - family-names: LaValle
+    given-names: Steven M.
+license: BSD-3-Clause
+repository-code: "https://github.com/ru-arcl/optimal-formation-transformation"
+url: "https://ru-arcl.github.io/optimal-formation-transformation/"
+version: 1.0.0
+preferred-citation:
+  type: conference-paper
+  title: "Distance Optimal Formation Control on Graphs with a Tight Convergence Time Guarantee"
+  authors:
+    - family-names: Yu
+      given-names: Jingjin
+    - family-names: LaValle
+      given-names: Steven M.
+  collection-title: "Proceedings of the 51st IEEE Conference on Decision and Control (CDC)"
+  conference:
+    name: "51st IEEE Conference on Decision and Control (CDC)"
+    city: Maui
+    region: Hawaii
+    country: US
+  start: 4023
+  end: 4028
+  year: 2012
+  doi: "10.1109/CDC.2012.6426233"
+references:
+  - type: conference-paper
+    title: "Shortest Path Set Induced Vertex Ordering and its Application to Distributed Distance Optimal Formation Path Planning and Control on Graphs"
+    authors:
+      - family-names: Yu
+        given-names: Jingjin
+      - family-names: LaValle
+        given-names: Steven M.
+    collection-title: "Proceedings of the 52nd IEEE Conference on Decision and Control (CDC)"
+    conference:
+      name: "52nd IEEE Conference on Decision and Control (CDC)"
+      city: Florence
+      country: IT
+    start: 2775
+    end: 2780
+    year: 2013
+    doi: "10.1109/CDC.2013.6760303"

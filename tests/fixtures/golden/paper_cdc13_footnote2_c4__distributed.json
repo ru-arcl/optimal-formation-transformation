@@ -1,0 +1,122 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "paper_cdc13_footnote2_c4__distributed",
+  "variant": "distributed",
+  "scheduler": "distributed",
+  "tiebreak": "hungarian",
+  "seed": null,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "paper_cdc13_footnote2_c4__distributed",
+  "variant": "distributed",
+  "graph": {
+   "vertices": ["a","b","c","d"],
+   "edges": [
+    ["a","b"],
+    ["b","c"],
+    ["c","d"],
+    ["d","a"]
+   ]
+  },
+  "pairs": [
+   ["a","b"],
+   ["c","d"]
+  ]
+ },
+ "graph": {
+  "kind": "custom",
+  "vertices": ["a","b","c","d"],
+  "edges": [
+   ["a","b"],
+   ["b","c"],
+   ["c","d"],
+   ["d","a"]
+  ],
+  "id_rule": "id = 1 + index in vertices; edges added in order as a->b then b->a",
+  "num_vertices": 4,
+  "adjacency": [
+   [1,[2,4]],
+   [2,[1,3]],
+   [3,[2,4]],
+   [4,[1,3]]
+  ]
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [
+     [1,2],
+     [3,4]
+    ],
+    "rejected_attempts": 0,
+    "rejected": []
+   },
+   "log_setup": [],
+   "plan": {
+    "S": [1,3],
+    "T": [2,4],
+    "dist_sha256": "3613c3e1f49a7dd2bc2468afcc33f58c4f0ee9716dbc99d06f25251d3b832735",
+    "pss_sha256": "1f8d99e31add068a8a2e8cdada78ebabb929270d2dd82a2b32b8f655f602a191",
+    "dist": [
+     [1,1],
+     [1,1]
+    ],
+    "matching": [0,1],
+    "matched_paths": [
+     [1,2],
+     [3,4]
+    ],
+    "total_length": 2,
+    "ell_matched": 1
+   },
+   "lemma6": null,
+   "steps": [
+    [1,3],
+    [2,4]
+   ],
+   "events": [
+    {
+     "t": 1,
+     "swaps": [],
+     "requests": [],
+     "movers": [0,1],
+     "log": ["Agent 1 will move.","Agent 2 will move."]
+    }
+   ],
+   "log": ["Updating targets for agents to achieve distance optimality.","Total number of steps: 1"],
+   "checks": {
+    "meets": [],
+    "head_on": [],
+    "non_unit": []
+   },
+   "metrics": {
+    "n": 2,
+    "terminated": "done",
+    "steps_executed": 1,
+    "makespan": 1,
+    "fcs_moves": 1,
+    "total_unit_moves": 2,
+    "total_length": 2,
+    "ell": 1,
+    "n_plus_ell_minus_1": 2,
+    "ell_matched": 1,
+    "within_bound": true,
+    "distance_optimal_execution": true,
+    "meets": 0,
+    "head_on": 0,
+    "non_unit": 0
+   },
+   "exception": null
+  }
+ ],
+ "exception": null
+}

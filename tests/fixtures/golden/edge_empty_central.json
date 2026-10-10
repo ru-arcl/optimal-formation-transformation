@@ -1,0 +1,116 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "edge_empty_central",
+  "variant": "central",
+  "scheduler": "ordered_move",
+  "tiebreak": "hungarian",
+  "seed": 578,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "edge_empty_central",
+  "variant": "central",
+  "seed": 578,
+  "graph": {
+   "rows": 1,
+   "cols": 1,
+   "holes": {
+    "pct": 1.0
+   }
+  },
+  "random_pairs": 0
+ },
+ "graph": {
+  "kind": "grid",
+  "rows": 1,
+  "cols": 1,
+  "removed": [
+   [0,0]
+  ],
+  "num_vertices": 0,
+  "adjacency": [],
+  "removed_order": [
+   [0,0]
+  ],
+  "hole_attempts": 1,
+  "removed_order_verified": true
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [],
+    "rejected_attempts": 0,
+    "rejected": []
+   },
+   "log_setup": [],
+   "plan": {
+    "S": [],
+    "T": [],
+    "dist_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "pss_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "dist": [],
+    "matching": [],
+    "matched_paths": [],
+    "total_length": 0,
+    "ell_matched": 0
+   },
+   "lemma6": {
+    "S": [],
+    "T": [],
+    "input_is_matched": true,
+    "iterations": [],
+    "ordered_paths": [],
+    "total_length": 0,
+    "trace_checked": true
+   },
+   "steps": [
+    []
+   ],
+   "log": ["Total number of steps: 0"],
+   "checks": {
+    "meets": [],
+    "head_on": [],
+    "non_unit": []
+   },
+   "metrics": {
+    "n": 0,
+    "terminated": "exception",
+    "steps_executed": 0,
+    "makespan": 0,
+    "fcs_moves": 0,
+    "total_unit_moves": 0,
+    "total_length": 0,
+    "ell": 0,
+    "n_plus_ell_minus_1": -1,
+    "ell_matched": 0,
+    "within_bound": null,
+    "distance_optimal_execution": null,
+    "meets": 0,
+    "head_on": 0,
+    "non_unit": 0
+   },
+   "exception": {
+    "class": "java.lang.ArrayIndexOutOfBoundsException",
+    "message": "Index 0 out of bounds for length 0",
+    "phase": "step",
+    "step": 1,
+    "at": ["projects.formation.system.Graph.paint:309","projects.formation.system.FormationControlSystem.render:3515","projects.formation.system.FormationControlSystem.runSimulation:256"]
+   }
+  }
+ ],
+ "exception": {
+  "class": "java.lang.ArrayIndexOutOfBoundsException",
+  "message": "Index 0 out of bounds for length 0",
+  "phase": "step",
+  "step": 1,
+  "at": ["projects.formation.system.Graph.paint:309","projects.formation.system.FormationControlSystem.render:3515","projects.formation.system.FormationControlSystem.runSimulation:256"]
+ }
+}

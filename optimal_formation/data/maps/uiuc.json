@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "uiuc",
+  "title": "UIUC letters, 4-stage cycle (27 agents)",
+  "source": {
+    "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+    "method": "doUIUC",
+    "lines": [336, 343],
+    "graph_builder": "Graph.create2DGridGraph(21, 21, dc)",
+    "cycle": "FormationControlSystem.runSimulation, drawBoxes == 2"
+  },
+  "rows": 21,
+  "cols": 21,
+  "coordinates": "x = column (0..cols-1, rightward), y = row (0..rows-1, downward), origin = top-left vertex as drawn; vertex id = y*cols + x + 1 (Graph.java:239-241). addStartAndEnd(sx, sy, ex, ey) takes (x, y); Graph.removeVertex(row, col) takes (y, x).",
+  "holes": {
+    "kind": "none"
+  },
+  "cycle": true,
+  "stages": [
+    {
+      "name": "doUtoI",
+      "label": "U -> I",
+      "source": {
+        "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+        "method": "doUtoI",
+        "lines": [395, 435]
+      },
+      "n": 27,
+      "starts": [
+        [6, 5], [6, 6], [6, 7], [6, 8], [6, 9], [6, 10], [6, 11], [6, 12],
+        [6, 13], [6, 14], [7, 15], [8, 16], [9, 16], [10, 16], [11, 16], [12, 16],
+        [13, 15], [14, 5], [14, 6], [14, 7], [14, 8], [14, 9], [14, 10], [14, 11],
+        [14, 12], [14, 13], [14, 14]
+      ],
+      "goals": [
+        [10, 4], [10, 5], [10, 6], [10, 7], [10, 8], [10, 9], [10, 10], [10, 11],
+        [10, 12], [10, 13], [10, 14], [10, 15], [10, 16], [7, 17], [8, 17], [9, 17],
+        [10, 17], [11, 17], [12, 17], [13, 17], [7, 3], [8, 3], [9, 3], [10, 3],
+        [11, 3], [12, 3], [13, 3]
+      ]
+    },
+    {
+      "name": "doItoU",
+      "label": "I -> U",
+      "source": {
+        "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+        "method": "doItoU",
+        "lines": [437, 477]
+      },
+      "n": 27,
+      "starts": [
+        [10, 4], [10, 5], [10, 6], [10, 7], [10, 8], [10, 9], [10, 10], [10, 11],
+        [10, 12], [10, 13], [10, 14], [10, 15], [10, 16], [7, 17], [8, 17], [9, 17],
+        [10, 17], [11, 17], [12, 17], [13, 17], [7, 3], [8, 3], [9, 3], [10, 3],
+        [11, 3], [12, 3], [13, 3]
+      ],
+      "goals": [
+        [6, 5], [6, 6], [6, 7], [6, 8], [6, 9], [6, 10], [6, 11], [6, 12],
+        [6, 13], [6, 14], [7, 15], [8, 16], [9, 16], [10, 16], [11, 16], [12, 16],
+        [13, 15], [14, 5], [14, 6], [14, 7], [14, 8], [14, 9], [14, 10], [14, 11],
+        [14, 12], [14, 13], [14, 14]
+      ]
+    },
+    {
+      "name": "doUtoC",
+      "label": "U -> C",
+      "source": {
+        "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+        "method": "doUtoC",
+        "lines": [479, 519]
+      },
+      "n": 27,
+      "starts": [
+        [6, 5], [6, 6], [6, 7], [6, 8], [6, 9], [6, 10], [6, 11], [6, 12],
+        [6, 13], [6, 14], [7, 15], [8, 16], [9, 16], [10, 16], [11, 16], [12, 16],
+        [13, 15], [14, 5], [14, 6], [14, 7], [14, 8], [14, 9], [14, 10], [14, 11],
+        [14, 12], [14, 13], [14, 14]
+      ],
+      "goals": [
+        [7, 5], [6, 6], [6, 7], [6, 8], [6, 9], [6, 10], [6, 11], [6, 12],
+        [6, 13], [6, 14], [7, 15], [8, 16], [9, 16], [10, 16], [11, 16], [12, 16],
+        [13, 15], [13, 5], [14, 6], [14, 7], [14, 13], [8, 4], [9, 4], [10, 4],
+        [11, 4], [12, 4], [14, 14]
+      ]
+    },
+    {
+      "name": "doCtoU",
+      "label": "C -> U",
+      "source": {
+        "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+        "method": "doCtoU",
+        "lines": [353, 393]
+      },
+      "n": 27,
+      "starts": [
+        [7, 5], [6, 6], [6, 7], [6, 8], [6, 9], [6, 10], [6, 11], [6, 12],
+        [6, 13], [6, 14], [7, 15], [8, 16], [9, 16], [10, 16], [11, 16], [12, 16],
+        [13, 15], [13, 5], [14, 6], [14, 7], [14, 13], [8, 4], [9, 4], [10, 4],
+        [11, 4], [12, 4], [14, 14]
+      ],
+      "goals": [
+        [6, 5], [6, 6], [6, 7], [6, 8], [6, 9], [6, 10], [6, 11], [6, 12],
+        [6, 13], [6, 14], [7, 15], [8, 16], [9, 16], [10, 16], [11, 16], [12, 16],
+        [13, 15], [14, 5], [14, 6], [14, 7], [14, 8], [14, 9], [14, 10], [14, 11],
+        [14, 12], [14, 13], [14, 14]
+      ]
+    }
+  ],
+  "gui": {
+    "variant": "centralized",
+    "exposed": true,
+    "button": "Launch 'UIUC' simulation",
+    "path": "ui/DemoApplet.java:97,191-199 -> ui/SimuWindow.java:34-39 (UIUC=1) -> doUIUC"
+  },
+  "quirks": [
+    "doUtoC/doCtoU: 19 of 27 agents have start = goal (the centralized addStartAndEnd allows self-pairs and start/goal overlap, unlike the paper's disjointness assumption).",
+    "doUtoI/doItoU share one vertex, (10,16), between the start and goal sets."
+  ],
+  "notes": "Large letters filling the 21x21 grid. Cycle U -> I -> U -> C -> U via runSimulation drawBoxes == 2 (FormationControlSystem.java:59-86)."
+}

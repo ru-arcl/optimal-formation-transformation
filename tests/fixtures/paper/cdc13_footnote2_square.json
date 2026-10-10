@@ -1,0 +1,43 @@
+{
+ "source": "YuLav13CDC p.1 (2775) footnote 2",
+ "text": "two agents occupy the diagonals of a square with two targets located on the other diagonal of the same square. Distance optimality is only possible if the two agents choose different targets before starting moving",
+ "instances": {
+  "unit_square_C4": {
+   "cycle": [
+    "a",
+    "b",
+    "c",
+    "d"
+   ],
+   "starts": [
+    "a",
+    "c"
+   ],
+   "goals": [
+    "b",
+    "d"
+   ]
+  },
+  "square_ring_C8": {
+   "cycle": [
+    "c0",
+    "e01",
+    "c1",
+    "e12",
+    "c2",
+    "e23",
+    "c3",
+    "e30"
+   ],
+   "starts": [
+    "c0",
+    "c2"
+   ],
+   "goals": [
+    "c1",
+    "c3"
+   ],
+   "note": "square of side 2 (perimeter ring); agents at distance 4 > 2, so a distance-2 local protocol cannot see each other at t=0"
+  }
+ }
+}

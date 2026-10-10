@@ -1,0 +1,85 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "edge_plan_disconnected_distributed",
+  "variant": "distributed",
+  "scheduler": "distributed",
+  "tiebreak": "hungarian",
+  "seed": null,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "edge_plan_disconnected_distributed",
+  "variant": "distributed",
+  "graph": {
+   "vertices": ["a","b","c","d","e","f"],
+   "edges": [
+    ["a","b"],
+    ["b","c"],
+    ["d","e"],
+    ["e","f"]
+   ]
+  },
+  "pairs": [
+   ["a","f"]
+  ]
+ },
+ "graph": {
+  "kind": "custom",
+  "vertices": ["a","b","c","d","e","f"],
+  "edges": [
+   ["a","b"],
+   ["b","c"],
+   ["d","e"],
+   ["e","f"]
+  ],
+  "id_rule": "id = 1 + index in vertices; edges added in order as a->b then b->a",
+  "num_vertices": 6,
+  "adjacency": [
+   [1,[2]],
+   [2,[1,3]],
+   [3,[2]],
+   [4,[5]],
+   [5,[4,6]],
+   [6,[5]]
+  ]
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [
+     [1,6]
+    ],
+    "rejected_attempts": 0,
+    "rejected": []
+   },
+   "log_setup": [],
+   "plan": {
+    "S": [1],
+    "T": [6]
+   },
+   "lemma6": null,
+   "exception": {
+    "class": "java.lang.ArrayIndexOutOfBoundsException",
+    "message": "Index 0 out of bounds for length 0",
+    "phase": "plan",
+    "step": null,
+    "at": ["projects.formation.distributed.schedule.system.FormationControlSystem.computeAllPairsShortestPaths:376","projects.formation.distributed.schedule.system.FormationControlSystem.getShortestPathSet:338"]
+   }
+  }
+ ],
+ "exception": {
+  "class": "java.lang.ArrayIndexOutOfBoundsException",
+  "message": "Index 0 out of bounds for length 0",
+  "phase": "plan",
+  "step": null,
+  "at": ["projects.formation.distributed.schedule.system.FormationControlSystem.computeAllPairsShortestPaths:376","projects.formation.distributed.schedule.system.FormationControlSystem.getShortestPathSet:338"]
+ }
+}

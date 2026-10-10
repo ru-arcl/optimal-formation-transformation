@@ -1,0 +1,88 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "edge_stutter_idle1",
+  "variant": "central",
+  "scheduler": "ordered_move",
+  "tiebreak": "hungarian",
+  "seed": null,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "edge_stutter_idle1",
+  "variant": "central",
+  "graph": {
+   "rows": 1,
+   "cols": 2
+  },
+  "paths": [
+   [[0,0],[0,0]]
+  ],
+  "lemma6": false,
+  "idle_limit": 1
+ },
+ "graph": {
+  "kind": "grid",
+  "rows": 1,
+  "cols": 2,
+  "removed": [],
+  "num_vertices": 2,
+  "adjacency": [
+   [1,[2]],
+   [2,[1]]
+  ]
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [
+     [1,1]
+    ],
+    "rejected_attempts": 0,
+    "rejected": []
+   },
+   "log_setup": [],
+   "plan": null,
+   "lemma6": null,
+   "schedule_paths": [
+    [1,1]
+   ],
+   "steps": [
+    [1],
+    [1]
+   ],
+   "log": [],
+   "checks": {
+    "meets": [],
+    "head_on": [],
+    "non_unit": []
+   },
+   "metrics": {
+    "n": 1,
+    "terminated": "no_progress",
+    "steps_executed": 1,
+    "makespan": 0,
+    "fcs_moves": 1,
+    "total_unit_moves": 0,
+    "total_length": 1,
+    "ell": 0,
+    "n_plus_ell_minus_1": 0,
+    "ell_matched": null,
+    "within_bound": null,
+    "distance_optimal_execution": null,
+    "meets": 0,
+    "head_on": 0,
+    "non_unit": 0
+   },
+   "exception": null
+  }
+ ],
+ "exception": null
+}

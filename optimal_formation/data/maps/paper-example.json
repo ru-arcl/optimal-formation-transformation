@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "paper-example",
+  "title": "Paper example, 6x7 grid with 5 holes (CDC'12 Fig. 1, CDC'13 Fig. 1)",
+  "source": {
+    "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+    "method": "createExampleGridSystem",
+    "lines": [271, 287],
+    "graph_builder": "Graph.createExampleGeneric2DGridGraph(dc)"
+  },
+  "rows": 6,
+  "cols": 7,
+  "coordinates": "x = column (0..cols-1, rightward), y = row (0..rows-1, downward), origin = top-left vertex as drawn; vertex id = y*cols + x + 1 (Graph.java:239-241). addStartAndEnd(sx, sy, ex, ey) takes (x, y); Graph.removeVertex(row, col) takes (y, x).",
+  "holes": {
+    "kind": "fixed",
+    "cells": [
+      [3, 1], [4, 1], [4, 2], [2, 3], [3, 5]
+    ],
+    "source": {
+      "file": "original/java/src/projects/formation/system/Graph.java",
+      "method": "createExampleGeneric2DGridGraph",
+      "lines": [217, 226]
+    }
+  },
+  "cycle": false,
+  "stages": [
+    {
+      "name": "createExampleGridSystem",
+      "label": "left column -> right column",
+      "source": {
+        "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+        "method": "createExampleGridSystem",
+        "lines": [271, 287]
+      },
+      "n": 6,
+      "starts": [
+        [0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5]
+      ],
+      "goals": [
+        [6, 0], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5]
+      ]
+    }
+  ],
+  "gui": {
+    "variant": "centralized",
+    "exposed": false,
+    "button": null,
+    "path": "only from commented-out calls (ui/SimuWindow.java:135; distributed/schedule/ui/SimuWindow.java:28)"
+  },
+  "quirks": [
+    "Graph.removeVertex takes (row, col): the source calls removeVertex(1,3), (1,4), (2,4), (3,2), (5,3), i.e. cells (x,y) = (3,1), (4,1), (4,2), (2,3), (3,5)."
+  ],
+  "notes": "Matches both paper figures edge by edge (54 edges). Table I of both papers is a valid schedule on this graph with total distance 44."
+}

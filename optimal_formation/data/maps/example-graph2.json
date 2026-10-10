@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "example-graph2",
+  "title": "Unused 5x6 variant of the paper example graph (graph only)",
+  "source": {
+    "file": "original/java/src/projects/formation/system/Graph.java",
+    "method": "createExampleGeneric2DGridGraph2",
+    "lines": [228, 237],
+    "graph_builder": "Graph.createExampleGeneric2DGridGraph2(dc)"
+  },
+  "rows": 5,
+  "cols": 6,
+  "coordinates": "x = column (0..cols-1, rightward), y = row (0..rows-1, downward), origin = top-left vertex as drawn; vertex id = y*cols + x + 1 (Graph.java:239-241). addStartAndEnd(sx, sy, ex, ey) takes (x, y); Graph.removeVertex(row, col) takes (y, x).",
+  "holes": {
+    "kind": "fixed",
+    "cells": [
+      [2, 1], [3, 1], [3, 2], [1, 3]
+    ],
+    "source": {
+      "file": "original/java/src/projects/formation/system/Graph.java",
+      "method": "createExampleGeneric2DGridGraph2",
+      "lines": [228, 237]
+    }
+  },
+  "cycle": false,
+  "stages": [],
+  "gui": {
+    "variant": "centralized",
+    "exposed": false,
+    "button": null,
+    "path": "never called"
+  },
+  "quirks": [
+    "A fifth removal, removeVertex(5, 2), is commented out (it would be outside the 5-row grid)."
+  ],
+  "notes": "No start/goal data exists for this graph."
+}

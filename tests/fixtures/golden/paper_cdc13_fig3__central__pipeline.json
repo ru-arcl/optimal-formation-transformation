@@ -1,0 +1,141 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "paper_cdc13_fig3__central__pipeline",
+  "variant": "central",
+  "scheduler": "ordered_move",
+  "tiebreak": "hungarian",
+  "seed": null,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "paper_cdc13_fig3__central__pipeline",
+  "variant": "central",
+  "graph": {
+   "vertices": ["u2","x1","u1","v1","x2","v2"],
+   "edges": [
+    ["u2","x1"],
+    ["x1","u1"],
+    ["u1","v1"],
+    ["v1","x2"],
+    ["x2","v2"]
+   ]
+  },
+  "pairs": [
+   ["u1","v1"],
+   ["u2","v2"]
+  ]
+ },
+ "graph": {
+  "kind": "custom",
+  "vertices": ["u2","x1","u1","v1","x2","v2"],
+  "edges": [
+   ["u2","x1"],
+   ["x1","u1"],
+   ["u1","v1"],
+   ["v1","x2"],
+   ["x2","v2"]
+  ],
+  "id_rule": "id = 1 + index in vertices; edges added in order as a->b then b->a",
+  "num_vertices": 6,
+  "adjacency": [
+   [1,[2]],
+   [2,[1,3]],
+   [3,[2,4]],
+   [4,[3,5]],
+   [5,[4,6]],
+   [6,[5]]
+  ]
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [
+     [3,4],
+     [1,6]
+    ],
+    "rejected_attempts": 0,
+    "rejected": []
+   },
+   "log_setup": [],
+   "plan": {
+    "S": [3,1],
+    "T": [4,6],
+    "dist_sha256": "0ac15718d955d137623acbd4b443e7f880c3a592c1a6f0a9c626343f9109f13e",
+    "pss_sha256": "f6cfe1d33d24a8c300427cd698b13e225b8245353a858d3bf89146272b30310f",
+    "dist": [
+     [1,3],
+     [3,5]
+    ],
+    "matching": [0,1],
+    "matched_paths": [
+     [3,4],
+     [1,2,3,4,5,6]
+    ],
+    "total_length": 6,
+    "ell_matched": 5
+   },
+   "lemma6": {
+    "S": [3,1],
+    "T": [4,6],
+    "input_is_matched": true,
+    "iterations": [
+     {
+      "sag": [6],
+      "branch": "bfs",
+      "path": [3,4,5,6]
+     },
+     {
+      "sag": [4],
+      "branch": "bfs",
+      "path": [1,2,3,4]
+     }
+    ],
+    "ordered_paths": [
+     [3,4,5,6],
+     [1,2,3,4]
+    ],
+    "total_length": 6,
+    "trace_checked": true
+   },
+   "steps": [
+    [3,1],
+    [4,2],
+    [5,3],
+    [6,4]
+   ],
+   "log": ["Total number of steps: 3"],
+   "checks": {
+    "meets": [],
+    "head_on": [],
+    "non_unit": []
+   },
+   "metrics": {
+    "n": 2,
+    "terminated": "done",
+    "steps_executed": 3,
+    "makespan": 3,
+    "fcs_moves": 3,
+    "total_unit_moves": 6,
+    "total_length": 6,
+    "ell": 5,
+    "n_plus_ell_minus_1": 6,
+    "ell_matched": 5,
+    "within_bound": true,
+    "distance_optimal_execution": true,
+    "meets": 0,
+    "head_on": 0,
+    "non_unit": 0
+   },
+   "exception": null
+  }
+ ],
+ "exception": null
+}

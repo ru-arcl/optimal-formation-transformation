@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "test-start-end",
+  "title": "addTestStartEnd: 40 fixed pairs on a 21x21 grid",
+  "source": {
+    "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+    "method": "addTestStartEnd",
+    "lines": [736, 777],
+    "graph_builder": "none (the method only adds pairs; 21x21 assumed, max coordinate 20)"
+  },
+  "rows": 21,
+  "cols": 21,
+  "coordinates": "x = column (0..cols-1, rightward), y = row (0..rows-1, downward), origin = top-left vertex as drawn; vertex id = y*cols + x + 1 (Graph.java:239-241). addStartAndEnd(sx, sy, ex, ey) takes (x, y); Graph.removeVertex(row, col) takes (y, x).",
+  "holes": {
+    "kind": "none"
+  },
+  "cycle": false,
+  "stages": [
+    {
+      "name": "addTestStartEnd",
+      "label": "scattered pairs (no shape)",
+      "source": {
+        "file": "original/java/src/projects/formation/system/FormationControlSystem.java",
+        "method": "addTestStartEnd",
+        "lines": [736, 777]
+      },
+      "n": 40,
+      "starts": [
+        [1, 0], [7, 1], [20, 1], [9, 3], [6, 4], [20, 4], [7, 5], [8, 5],
+        [13, 5], [14, 6], [12, 7], [14, 7], [16, 7], [2, 8], [3, 9], [5, 9],
+        [2, 10], [18, 10], [3, 11], [18, 11], [19, 11], [12, 12], [14, 12], [13, 13],
+        [15, 13], [17, 13], [10, 14], [5, 15], [11, 15], [18, 15], [3, 16], [9, 16],
+        [14, 17], [2, 18], [3, 18], [16, 18], [19, 18], [4, 19], [19, 19], [3, 20]
+      ],
+      "goals": [
+        [18, 0], [20, 0], [3, 1], [13, 1], [0, 2], [5, 3], [16, 3], [20, 3],
+        [18, 4], [2, 5], [4, 6], [12, 6], [17, 6], [7, 7], [9, 7], [17, 7],
+        [9, 8], [1, 9], [12, 9], [19, 9], [1, 10], [11, 10], [1, 11], [15, 12],
+        [1, 13], [2, 13], [0, 14], [11, 14], [15, 14], [19, 14], [0, 15], [1, 15],
+        [14, 15], [18, 16], [7, 18], [17, 18], [15, 19], [5, 20], [9, 20], [20, 20]
+      ]
+    }
+  ],
+  "gui": {
+    "variant": "centralized",
+    "exposed": false,
+    "button": null,
+    "path": "never called"
+  },
+  "quirks": [
+    "Starts and goals are each listed in increasing vertex-id order, the order dumpStartAndGoals/dumpVertexList print (FormationControlSystem.java:2774-2794): probably a captured random instance (inference); the pairing is an artifact."
+  ],
+  "notes": "The grid size is not stated in the code; 21x21 is the GUI default and fits every coordinate."
+}

@@ -1,0 +1,297 @@
+{
+ "source": "YuLav13CDC p.5 (2779) Lemma 14, Corollary 15, Theorem 16",
+ "claims": {
+  "lemma14": "c(e)=1 for all e: ell + (n-1) dmax time steps necessary (worst case over instances)",
+  "cor15": "c(e)=1: Algorithm 2 (all edges treated as length dmax) finishes within ell + (n-1) dmax",
+  "thm16": "1<=c(e)<=d(e): ell + (n-1) dmax sufficient and necessary"
+ },
+ "model_used_for_verification": "discrete time; traversing e takes d(e) steps; agents wait only at vertices; vertex capacity 1 at integer times; c(e)=1 means at most one agent inside e (either direction) at any time",
+ "instances": [
+  {
+   "n": 2,
+   "center_path_edges": 1,
+   "vertices": [
+    "r1",
+    "r2",
+    "u",
+    "w",
+    "b1",
+    "b2"
+   ],
+   "edges": [
+    [
+     "r1",
+     "u"
+    ],
+    [
+     "r2",
+     "u"
+    ],
+    [
+     "u",
+     "w"
+    ],
+    [
+     "w",
+     "b1"
+    ],
+    [
+     "w",
+     "b2"
+    ]
+   ],
+   "starts": [
+    "r1",
+    "r2"
+   ],
+   "goals": [
+    "b1",
+    "b2"
+   ],
+   "ell": 3,
+   "edge_length": {
+    "r1|u": 2,
+    "r2|u": 2,
+    "u|w": 2,
+    "w|b1": 2,
+    "w|b2": 2
+   },
+   "edge_capacity": {
+    "r1|u": 1,
+    "r2|u": 1,
+    "u|w": 1,
+    "w|b1": 1,
+    "w|b2": 1
+   },
+   "dmax": 2,
+   "ell_weighted": 6,
+   "claimed_bound": 8
+  },
+  {
+   "n": 3,
+   "center_path_edges": 1,
+   "vertices": [
+    "r1",
+    "r2",
+    "r3",
+    "u",
+    "w",
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "edges": [
+    [
+     "r1",
+     "u"
+    ],
+    [
+     "r2",
+     "u"
+    ],
+    [
+     "r3",
+     "u"
+    ],
+    [
+     "u",
+     "w"
+    ],
+    [
+     "w",
+     "b1"
+    ],
+    [
+     "w",
+     "b2"
+    ],
+    [
+     "w",
+     "b3"
+    ]
+   ],
+   "starts": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "goals": [
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "ell": 3,
+   "edge_length": {
+    "r1|u": 2,
+    "r2|u": 2,
+    "r3|u": 2,
+    "u|w": 2,
+    "w|b1": 2,
+    "w|b2": 2,
+    "w|b3": 2
+   },
+   "edge_capacity": {
+    "r1|u": 1,
+    "r2|u": 1,
+    "r3|u": 1,
+    "u|w": 1,
+    "w|b1": 1,
+    "w|b2": 1,
+    "w|b3": 1
+   },
+   "dmax": 2,
+   "ell_weighted": 6,
+   "claimed_bound": 10
+  },
+  {
+   "n": 2,
+   "center_path_edges": 2,
+   "vertices": [
+    "r1",
+    "r2",
+    "u",
+    "m1",
+    "w",
+    "b1",
+    "b2"
+   ],
+   "edges": [
+    [
+     "r1",
+     "u"
+    ],
+    [
+     "r2",
+     "u"
+    ],
+    [
+     "u",
+     "m1"
+    ],
+    [
+     "m1",
+     "w"
+    ],
+    [
+     "w",
+     "b1"
+    ],
+    [
+     "w",
+     "b2"
+    ]
+   ],
+   "starts": [
+    "r1",
+    "r2"
+   ],
+   "goals": [
+    "b1",
+    "b2"
+   ],
+   "ell": 4,
+   "edge_length": {
+    "r1|u": 3,
+    "r2|u": 3,
+    "u|m1": 3,
+    "m1|w": 3,
+    "w|b1": 3,
+    "w|b2": 3
+   },
+   "edge_capacity": {
+    "r1|u": 1,
+    "r2|u": 1,
+    "u|m1": 1,
+    "m1|w": 1,
+    "w|b1": 1,
+    "w|b2": 1
+   },
+   "dmax": 3,
+   "ell_weighted": 12,
+   "claimed_bound": 15
+  },
+  {
+   "n": 3,
+   "center_path_edges": 2,
+   "vertices": [
+    "r1",
+    "r2",
+    "r3",
+    "u",
+    "m1",
+    "w",
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "edges": [
+    [
+     "r1",
+     "u"
+    ],
+    [
+     "r2",
+     "u"
+    ],
+    [
+     "r3",
+     "u"
+    ],
+    [
+     "u",
+     "m1"
+    ],
+    [
+     "m1",
+     "w"
+    ],
+    [
+     "w",
+     "b1"
+    ],
+    [
+     "w",
+     "b2"
+    ],
+    [
+     "w",
+     "b3"
+    ]
+   ],
+   "starts": [
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "goals": [
+    "b1",
+    "b2",
+    "b3"
+   ],
+   "ell": 4,
+   "edge_length": {
+    "r1|u": 2,
+    "r2|u": 2,
+    "r3|u": 2,
+    "u|m1": 2,
+    "m1|w": 2,
+    "w|b1": 2,
+    "w|b2": 2,
+    "w|b3": 2
+   },
+   "edge_capacity": {
+    "r1|u": 1,
+    "r2|u": 1,
+    "r3|u": 1,
+    "u|m1": 1,
+    "m1|w": 1,
+    "w|b1": 1,
+    "w|b2": 1,
+    "w|b3": 1
+   },
+   "dmax": 2,
+   "ell_weighted": 8,
+   "claimed_bound": 12
+  }
+ ]
+}

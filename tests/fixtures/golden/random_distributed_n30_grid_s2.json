@@ -1,0 +1,242 @@
+{
+ "format": "optimal-formation-golden/1",
+ "meta": {
+  "name": "random_distributed_n30_grid_s2",
+  "variant": "distributed",
+  "scheduler": "distributed",
+  "tiebreak": "hungarian",
+  "seed": 2,
+  "java_version": "17.0.20.1",
+  "java_vendor": "Eclipse Adoptium",
+  "java_vm_version": "17.0.20.1+1",
+  "jvm_flags": ["-XX:+UnlockExperimentalVMOptions","-XX:hashCode=2","-Djava.awt.headless=true","--add-opens=java.base/java.lang=ALL-UNNAMED","--add-opens=java.base/java.util=ALL-UNNAMED"],
+  "identity_hash_constant": true,
+  "reference_jvm": true,
+  "harness_version": "1"
+ },
+ "request": {
+  "name": "random_distributed_n30_grid_s2",
+  "variant": "distributed",
+  "seed": 2,
+  "builder": {
+   "call": "createGridSystem",
+   "rows": 21,
+   "cols": 21,
+   "n": 30,
+   "grid": true
+  }
+ },
+ "graph": {
+  "kind": "grid",
+  "rows": 21,
+  "cols": 21,
+  "removed": [],
+  "num_vertices": 441
+ },
+ "legs": [
+  {
+   "name": "main",
+   "instance": {
+    "pairs": [
+     [394,431],
+     [438,26],
+     [415,295],
+     [39,156],
+     [252,31],
+     [370,68],
+     [105,265],
+     [363,351],
+     [45,400],
+     [44,191],
+     [115,353],
+     [323,187],
+     [67,235],
+     [66,245],
+     [232,223],
+     [20,178],
+     [143,329],
+     [281,214],
+     [125,121],
+     [371,12],
+     [76,255],
+     [387,390],
+     [145,176],
+     [406,35],
+     [131,441],
+     [117,234],
+     [88,243],
+     [261,185],
+     [302,303],
+     [28,114]
+    ],
+    "rejected_attempts": 6,
+    "rejected": [
+     [5,11,4,3],
+     [14,11,0,19],
+     [15,18,18,5],
+     [11,0,12,20],
+     [17,3,20,4],
+     [6,4,0,14]
+    ]
+   },
+   "log_setup": [],
+   "plan": {
+    "S": [394,438,415,39,252,370,105,363,45,44,115,323,67,66,232,20,143,281,125,371,76,387,145,406,131,117,88,261,302,28],
+    "T": [431,26,295,156,31,68,265,351,400,191,353,187,235,245,223,178,329,214,121,12,255,390,176,35,441,234,243,185,303,114],
+    "dist_sha256": "5a32017e847564916d7ee08042527ca87808083faee8b2d4007d37c97273d696",
+    "pss_sha256": "5b13f33b739efcdea55892f78e6be04dfdba753c1b77dd45a5ddf44407f22380",
+    "matching": [7,24,10,23,13,21,18,2,1,9,29,28,5,17,25,19,27,22,11,16,26,0,14,8,3,15,12,6,20,4],
+    "matched_paths": [
+     [394,373,352,351],
+     [438,439,440,441],
+     [415,416,395,374,353],
+     [39,38,37,36,35],
+     [252,251,250,249,248,247,246,245],
+     [370,369,390],
+     [105,104,103,102,101,100,121],
+     [363,342,321,320,299,298,297,296,295],
+     [45,24,25,26],
+     [44,65,86,107,128,149,170,191],
+     [115,114],
+     [323,324,303],
+     [67,68],
+     [66,67,88,109,130,151,172,193,214],
+     [232,233,234],
+     [20,19,18,17,16,15,14,13,12],
+     [143,164,185],
+     [281,260,239,218,197,176],
+     [125,146,145,166,187],
+     [371,350,329],
+     [76,97,96,117,138,159,180,201,222,243],
+     [387,388,389,410,431],
+     [145,144,165,164,163,162,161,160,181,202,223],
+     [406,405,404,403,402,401,400],
+     [131,132,133,134,135,156],
+     [117,116,115,136,157,178],
+     [88,109,130,151,172,193,214,235],
+     [261,262,263,264,265],
+     [302,281,260,259,258,257,256,255],
+     [28,29,30,31]
+    ],
+    "total_length": 142,
+    "ell_matched": 10
+   },
+   "lemma6": null,
+   "steps": [
+    [394,438,415,39,252,370,105,363,45,44,115,323,67,66,232,20,143,281,125,371,76,387,145,406,131,117,88,261,302,28],
+    [373,439,416,38,251,369,104,342,24,65,114,324,68,67,233,19,164,260,146,350,97,388,144,405,132,116,109,262,281,29],
+    [352,440,395,37,250,390,103,321,25,86,114,303,68,88,234,18,185,239,145,329,96,389,165,404,133,115,130,263,260,30],
+    [351,441,374,36,249,390,102,320,26,107,114,303,68,109,234,17,185,218,166,329,117,410,164,403,134,136,151,264,259,31],
+    [351,441,353,35,248,390,101,299,26,128,114,303,68,130,234,16,185,197,187,329,138,431,163,402,135,157,172,265,258,31],
+    [351,441,353,35,247,390,100,298,26,149,114,303,68,151,234,15,185,176,187,329,159,431,162,401,156,178,193,265,257,31],
+    [351,441,353,35,246,390,121,297,26,170,114,303,68,172,234,14,185,176,187,329,180,431,161,400,156,178,214,265,256,31],
+    [351,441,353,35,245,390,121,296,26,191,114,303,68,193,234,13,185,176,187,329,201,431,160,400,156,178,235,265,255,31],
+    [351,441,353,35,245,390,121,295,26,191,114,303,68,214,234,12,185,176,187,329,222,431,181,400,156,178,235,265,255,31],
+    [351,441,353,35,245,390,121,295,26,191,114,303,68,214,234,12,185,176,187,329,243,431,202,400,156,178,235,265,255,31],
+    [351,441,353,35,245,390,121,295,26,191,114,303,68,214,234,12,185,176,187,329,243,431,223,400,156,178,235,265,255,31]
+   ],
+   "events": [
+    {
+     "t": 1,
+     "swaps": [],
+     "requests": [
+      [17,28],
+      [12,13]
+     ],
+     "movers": [0,1,2,3,4,5,6,7,8,9,10,11,12,14,15,16,17,18,19,20,21,22,23,24,25,26,27,29],
+     "log": ["Agent 1 will move.","Agent 2 will move.","Agent 3 will move.","Agent 4 will move.","Agent 5 will move.","Agent 6 will move.","Agent 7 will move.","Agent 8 will move.","Agent 9 will move.","Agent 10 will move.","Agent 11 will move.","Agent 12 will move.","Agent 13 will move.","Agent 14 will move.","Agent 15 will move.","Agent 16 will move.","Agent 17 will move.","Agent 18 will move.","Agent 29 will move.","Agent 19 will move.","Agent 20 will move.","Agent 21 will move.","Agent 22 will move.","Agent 23 will move.","Agent 24 will move.","Agent 25 will move.","Agent 26 will move.","Agent 27 will move.","Agent 28 will move.","Agent 30 will move."]
+    },
+    {
+     "t": 2,
+     "swaps": [],
+     "requests": [
+      [17,28]
+     ],
+     "movers": [0,1,2,3,4,5,6,7,8,9,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,29],
+     "log": ["Agent 1 will move.","Agent 2 will move.","Agent 3 will move.","Agent 4 will move.","Agent 5 will move.","Agent 6 will move.","Agent 7 will move.","Agent 8 will move.","Agent 9 will move.","Agent 10 will move.","Agent 12 will move.","Agent 14 will move.","Agent 15 will move.","Agent 16 will move.","Agent 17 will move.","Agent 18 will move.","Agent 29 will move.","Agent 19 will move.","Agent 20 will move.","Agent 21 will move.","Agent 22 will move.","Agent 23 will move.","Agent 24 will move.","Agent 25 will move.","Agent 26 will move.","Agent 27 will move.","Agent 28 will move.","Agent 30 will move."]
+    },
+    {
+     "t": 3,
+     "swaps": [],
+     "requests": [],
+     "movers": [0,1,2,3,4,6,7,8,9,13,15,17,18,20,21,22,23,24,25,26,27,28,29],
+     "log": ["Agent 1 will move.","Agent 2 will move.","Agent 3 will move.","Agent 4 will move.","Agent 5 will move.","Agent 7 will move.","Agent 8 will move.","Agent 9 will move.","Agent 10 will move.","Agent 14 will move.","Agent 16 will move.","Agent 18 will move.","Agent 19 will move.","Agent 21 will move.","Agent 22 will move.","Agent 23 will move.","Agent 24 will move.","Agent 25 will move.","Agent 26 will move.","Agent 27 will move.","Agent 28 will move.","Agent 29 will move.","Agent 30 will move."]
+    },
+    {
+     "t": 4,
+     "swaps": [],
+     "requests": [],
+     "movers": [2,3,4,6,7,9,13,15,17,18,20,21,22,23,24,25,26,27,28],
+     "log": ["Agent 3 will move.","Agent 4 will move.","Agent 5 will move.","Agent 7 will move.","Agent 8 will move.","Agent 10 will move.","Agent 14 will move.","Agent 16 will move.","Agent 18 will move.","Agent 19 will move.","Agent 21 will move.","Agent 22 will move.","Agent 23 will move.","Agent 24 will move.","Agent 25 will move.","Agent 26 will move.","Agent 27 will move.","Agent 28 will move.","Agent 29 will move."]
+    },
+    {
+     "t": 5,
+     "swaps": [],
+     "requests": [],
+     "movers": [4,6,7,9,13,15,17,20,22,23,24,25,26,28],
+     "log": ["Agent 5 will move.","Agent 7 will move.","Agent 8 will move.","Agent 10 will move.","Agent 14 will move.","Agent 16 will move.","Agent 18 will move.","Agent 21 will move.","Agent 23 will move.","Agent 24 will move.","Agent 25 will move.","Agent 26 will move.","Agent 27 will move.","Agent 29 will move."]
+    },
+    {
+     "t": 6,
+     "swaps": [],
+     "requests": [],
+     "movers": [4,6,7,9,13,15,20,22,23,26,28],
+     "log": ["Agent 5 will move.","Agent 7 will move.","Agent 8 will move.","Agent 10 will move.","Agent 14 will move.","Agent 16 will move.","Agent 21 will move.","Agent 23 will move.","Agent 24 will move.","Agent 27 will move.","Agent 29 will move."]
+    },
+    {
+     "t": 7,
+     "swaps": [],
+     "requests": [],
+     "movers": [4,7,9,13,15,20,22,26,28],
+     "log": ["Agent 5 will move.","Agent 8 will move.","Agent 10 will move.","Agent 14 will move.","Agent 16 will move.","Agent 21 will move.","Agent 23 will move.","Agent 27 will move.","Agent 29 will move."]
+    },
+    {
+     "t": 8,
+     "swaps": [],
+     "requests": [],
+     "movers": [7,13,15,20,22],
+     "log": ["Agent 8 will move.","Agent 14 will move.","Agent 16 will move.","Agent 21 will move.","Agent 23 will move."]
+    },
+    {
+     "t": 9,
+     "swaps": [],
+     "requests": [],
+     "movers": [20,22],
+     "log": ["Agent 21 will move.","Agent 23 will move."]
+    },
+    {
+     "t": 10,
+     "swaps": [],
+     "requests": [],
+     "movers": [22],
+     "log": ["Agent 23 will move."]
+    }
+   ],
+   "log": ["Updating targets for agents to achieve distance optimality.","Total number of steps: 10"],
+   "checks": {
+    "meets": [],
+    "head_on": [],
+    "non_unit": []
+   },
+   "metrics": {
+    "n": 30,
+    "terminated": "done",
+    "steps_executed": 10,
+    "makespan": 10,
+    "fcs_moves": 10,
+    "total_unit_moves": 142,
+    "total_length": 142,
+    "ell": 38,
+    "n_plus_ell_minus_1": 67,
+    "ell_matched": 10,
+    "within_bound": true,
+    "distance_optimal_execution": true,
+    "meets": 0,
+    "head_on": 0,
+    "non_unit": 0
+   },
+   "exception": null
+  }
+ ],
+ "exception": null
+}
